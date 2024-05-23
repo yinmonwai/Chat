@@ -18,8 +18,6 @@ class ChatController extends Controller
         $history_topic = HistoryTopic::where('id', $request->topic_id)->where('user_id', auth()->user()->id)->first();
         $history_topic ? $history_chat = HistoryChat::where('history_topic_id', $history_topic->id)->get() : $history_chat = null;
         return Inertia::render('Dashboard', [
-            'message' => $request->message,
-            'answer' => $request->answer,
             'history_date' => HistoryDate::with(['topics' => fn ($query) => $query->orderByDesc('id')])->orderByDesc('date')->get(),
             'topic_id' => $request->topic_id,
             'history_chat' => $history_chat,
@@ -57,11 +55,18 @@ class ChatController extends Controller
             'history_topic_id' => $history_topic->id,
         ]);
 
-        return to_route('dashboard', [
+        return Inertia::render('Dashboard', [
             'message' => $request->message,
             'answer' => $answer ? $answer->name : "တောင်းပန်ပါတယ်၊ မင်းရဲ့မေးခွန်းကို ငါနားမလည်ဘူး။",
+            'history_date' => HistoryDate::with(['topics' => fn ($query) => $query->orderByDesc('id')])->orderByDesc('date')->get(),
             'topic_id' => $history_topic->id,
         ]);
+
+        // return to_route('dashboard', [
+        //     'message' => $request->message,
+        //     'answer' => $answer ? $answer->name : "တောင်းပန်ပါတယ်၊ မင်းရဲ့မေးခွန်းကို ငါနားမလည်ဘူး။",
+        //     'topic_id' => $history_topic->id,
+        // ]);
     }
 
     public function delete_topic(Request $request){

@@ -33,7 +33,7 @@ Route::middleware('auth')->group(function () {
     })->name('file')->where('path', '.*');
 
     Route::get('/dashboard', [ChatController::class, 'index'])->middleware('verified')->name('dashboard');
-    Route::post('/chat', [ChatController::class, 'chat'])->name('send_msg');
+    Route::post('/dashboard', [ChatController::class, 'chat'])->name('send_msg');
     Route::delete('/delete', [ChatController::class, 'delete_topic'])->name('del_topic');
     Route::patch('/update', [ChatController::class, 'update_topic'])->name('update_topic');
 });
