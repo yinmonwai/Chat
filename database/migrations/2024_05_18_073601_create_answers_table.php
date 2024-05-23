@@ -19,7 +19,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        DB::statement('ALTER TABLE answers ADD FULLTEXT(name)');
+        // DB::statement('ALTER TABLE answers ADD FULLTEXT(name)');
         DB::statement('ALTER TABLE answers ADD FULLTEXT(keyword)');
     }
 
