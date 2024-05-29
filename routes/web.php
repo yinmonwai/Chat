@@ -3,19 +3,31 @@
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
+// Route::get('/', function () {
+//     return Inertia::render('Welcome', [
+//         'canLogin' => Route::has('login'),
+//         'canRegister' => Route::has('register'),
+//         'laravelVersion' => Application::VERSION,
+//         'phpVersion' => PHP_VERSION,
+//     ]);
+// });
 
+Route::get('/', function(){
+    $message = session('message');
+    $answer = session('answer');
+    session()->forget(['message', 'answer']);
+    return Inertia::render('Dashboard', [
+        'message' => $message,
+        'answer' => $answer,
+    ]);
+})->name('guest');
+
+Route::post('/dashboard', [ChatController::class, 'chat'])->name('send_msg');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -33,7 +45,6 @@ Route::middleware('auth')->group(function () {
     })->name('file')->where('path', '.*');
 
     Route::get('/dashboard', [ChatController::class, 'index'])->middleware('verified')->name('dashboard');
-    Route::post('/dashboard', [ChatController::class, 'chat'])->name('send_msg');
     Route::delete('/delete', [ChatController::class, 'delete_topic'])->name('del_topic');
     Route::patch('/update', [ChatController::class, 'update_topic'])->name('update_topic');
 });

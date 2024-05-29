@@ -12,7 +12,7 @@ import ModalTransition from '@/Transitions/ModalTransition.vue';
 const drawer = ref(false);
 const modal_open = ref(false);
 const edit_topic_trigger = ref(false);
-const emit = defineEmits('clearChat');
+const emit = defineEmits(['clearChat', 'change_chat']);
 
 const props = defineProps({
     history_date: {
@@ -54,9 +54,10 @@ function update_topic(){
 
 function delete_topic(){
     modal_open.value = false;
-    if (props.chatMessages[0]['topicID'] == form.topic_id) {
+    if (props.chatMessages?.[0]?.topicID === form.topic_id) {
         emit('clearChat');
     }
+
     form.delete(route('del_topic'), {
         preserveScroll: true,
         onSuccess: (res) => {
@@ -74,7 +75,7 @@ function delete_topic(){
             <header class="bg-white dark:bg-gray-800">
                 <div class="max-w-full flex justify-between items-center py-2 shadow-md shadow-green-300 dark:shadow-green-500">
                     <Link :href="route('dashboard')">
-                        <ApplicationLogo class="w-10 h-10 dark:fill-green-600 fill-green-500 text-gray-500 hover:text-green-600 animate-disco-light ml-10" />
+                        <ApplicationLogo class="w-25 h-12 dark:fill-green-600 fill-green-500 text-gray-500 hover:text-green-600 animate-disco-light ml-10" />
                     </Link>
                     <div class="flex flex-row items-center justify-center gap-3 mr-10">
                         <button @click="drawer = !drawer" v-if="route().current('dashboard')" class="text-white bg-green-500 hover:bg-green-600 dark:bg-green-600 dark:hover:bg-green-700 border border-transparent hover:border-green-300 dark:hover:border-green-700 hover:text-white dark:hover:text-white font-medium rounded-full text-sm px-3 py-3 inline-flex items-center transition duration-300 ease-in-out" type="button">

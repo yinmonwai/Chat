@@ -46,6 +46,12 @@ defineProps({
                                 >
                                     Register
                                 </Link>
+                                <Link
+                                    :href="route('guest')"
+                                    class="rounded-md px-4 py-2 text-white font-arial dark:text-white bg-orange-500 dark:bg-orange-600 border border-transparent hover:border-orange-300 dark:hover:border-orange-700 transition duration-200 hover:text-white dark:hover:text-white focus:outline-none"
+                                >
+                                    Guest
+                                </Link>
                             </template>
                         </template>
                     </nav>
