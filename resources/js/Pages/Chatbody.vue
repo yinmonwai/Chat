@@ -49,26 +49,37 @@ function submit(url){
         </div>
     </div>
     <div class="flex items-center justify-center gap-3 mb-8 w-7/12 mx-auto" v-if="form.chatMessages.length == 0">
-        <a href="https://www.doa.gov.mm/fes/index.php?route=cms/category&path=13_16" class="flex flex-col items-center gap-5 w-1/5 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စပါးနှင့်အခြားနှံစားသီးနှံများ">
-            <h5 class="text-sm font-semibold text-green-900 dark:text-green-300 truncate" title="စပါးနှင့်အခြားနှံစားသီးနှံများ">စပါးနှင့်အခြားနှံစားသီးနှံများ</h5>
-            <img class="rounded-full w-12 h-12" src="/style_images/rice.png" alt="" title="စပါးနှင့်အခြားနှံစားသီးနှံများ">
+        <a href="https://www.doa.gov.mm" class="flex flex-col items-center gap-5 w-1/4 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စပါးနှင့်အခြားနှံစားသီးနှံများ">
+            <!-- <h5 class="text-sm font-semibold text-green-900 dark:text-green-300 truncate" title="စပါးနှင့်အခြားနှံစားသီးနှံများ">စပါးနှင့်အခြားနှံစားသီးနှံများ</h5> -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-8 dark:text-blue-500 text-blue-700">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
+            </svg>
+            <!-- <img class="rounded-full w-12 h-12" src="/style_images/rice.png" alt="" title="စပါးနှင့်အခြားနှံစားသီးနှံများ"> -->
         </a>
-        <a href="https://www.doa.gov.mm/fes/index.php?route=cms/category&path=13_17" class="flex flex-col items-center gap-5 w-1/5 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="ပဲမျိုးစုံ">
-            <h5 class="text-sm font-semibold text-green-900 dark:text-green-300 truncate" title="ပဲမျိုးစုံ">ပဲမျိုးစုံ</h5>
-            <img class="rounded-full w-12 h-12" src="/style_images/bean.png" alt="" title="ပဲမျိုးစုံ">
+        <a href="https://www.doa.gov.mm/fes" class="flex flex-col items-center gap-5 w-1/4 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="ပဲမျိုးစုံ">
+            <!-- <h5 class="text-sm font-semibold text-green-900 dark:text-green-300 truncate" title="ပဲမျိုးစုံ">ပဲမျိုးစုံ</h5> -->
+            <img class="rounded-full w-8 h-8" src="/style_images/rice.png" alt="" title="စပါးနှင့်အခြားနှံစားသီးနှံများ">
+            <!-- <img class="rounded-full w-12 h-12" src="/style_images/bean.png" alt="" title="ပဲမျိုးစုံ"> -->
         </a>
-        <a href="https://www.doa.gov.mm/fes/index.php?route=cms/category&path=13_18" class="flex flex-col items-center gap-5 w-1/5 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="ဆီထွက်သီးနှံများ">
-            <h5 class="text-sm font-semibold text-green-900 dark:text-green-300 truncate" title="ဆီထွက်သီးနှံများ">ဆီထွက်သီးနှံများ</h5>
-            <img class="rounded-full w-12 h-12" src="/style_images/oil.png" alt="" title="ဆီထွက်သီးနှံများ">
+        <a href="https://www.doa.gov.mm/mis_market/index.php?route=market/weekly_crop_price_by_seller&filter_seller=4" class="flex flex-col items-center gap-5 w-1/4 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="ဆီထွက်သီးနှံများ">
+            <!-- <h5 class="text-sm font-semibold text-green-900 dark:text-green-300 truncate" title="ဆီထွက်သီးနှံများ">ဆီထွက်သီးနှံများ</h5> -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-8 dark:text-green-400 text-green-700">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <!-- <img class="rounded-full w-12 h-12" src="/style_images/oil.png" alt="" title="ဆီထွက်သီးနှံများ"> -->
         </a>
-        <a href="https://www.doa.gov.mm/fes/index.php?route=cms/category&path=13_19" class="flex flex-col items-center gap-5 w-1/5 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="ဥယျာဉ်ခြံသီးနှံများ">
-            <h5 class="text-sm font-semibold text-green-900 dark:text-green-300 truncate" title="ဥယျာဉ်ခြံသီးနှံများ">ဥယျာဉ်ခြံသီးနှံများ</h5>
-            <img class="rounded-full w-12 h-12" src="/style_images/garden.png" alt="" title="ဥယျာဉ်ခြံသီးနှံများ">
+        <a href="https://www.doa.gov.mm/elibrary_new" class="flex flex-col items-center gap-5 w-1/4 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="ဥယျာဉ်ခြံသီးနှံများ">
+            <!-- <h5 class="text-sm font-semibold text-green-900 dark:text-green-300 truncate" title="ဥယျာဉ်ခြံသီးနှံများ">ဥယျာဉ်ခြံသီးနှံများ</h5> -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-8 dark:text-red-500 text-red-700">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+            </svg>
+
+            <!-- <img class="rounded-full w-12 h-12" src="/style_images/garden.png" alt="" title="ဥယျာဉ်ခြံသီးနှံများ"> -->
         </a>
-        <a href="https://www.doa.gov.mm/fes/index.php?route=cms/category&path=13_20" class="flex flex-col items-center gap-5 w-1/5 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စက်မှုကုန်ကြမ်းသီးနှံများ">
+        <!-- <a href="https://www.doa.gov.mm/fes/index.php?route=cms/category&path=13_20" class="flex flex-col items-center gap-5 w-1/5 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စက်မှုကုန်ကြမ်းသီးနှံများ">
             <h5 class="text-sm font-semibold text-green-900 dark:text-green-300 truncate" title="စက်မှုကုန်ကြမ်းသီးနှံများ">စက်မှုကုန်ကြမ်းသီးနှံများ</h5>
             <img class="rounded-full w-12 h-12" src="/style_images/raw.png" alt="" title="စက်မှုကုန်ကြမ်းသီးနှံများ">
-        </a>
+        </a> -->
     </div>
     <form @submit.prevent="submit(route().current())" class="flex items-center justify-center gap-2 w-7/12 mx-auto">
         <input type="text" v-model="form.message" placeholder="Type your message here..." class="w-full bg-gray-100 dark:bg-gray-700 text-black dark:text-white rounded-full px-4 py-2 focus:outline-none focus:ring-blue-600 dark:focus:ring-blue-500" />
