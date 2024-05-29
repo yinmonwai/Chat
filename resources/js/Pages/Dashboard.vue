@@ -61,7 +61,7 @@ function switch_chat(id){
 
 <template>
     <Head title="Dashboard" />
-    <!-- <template v-if="route().current('dashboard')">
+    <template v-if="route().current('dashboard')">
         <AuthenticatedLayout
             :history_date="history_date"
             @change_chat="switch_chat"
@@ -75,8 +75,8 @@ function switch_chat(id){
                 :trigger_effect = trigger_effect
             />
         </AuthenticatedLayout>
-    </template> -->
-    <template>
+    </template>
+    <template v-else>
         <div class="h-screen bg-gray-100 dark:bg-gray-900 flex flex-col">
             <header class="bg-white dark:bg-gray-800">
                 <div class="max-w-full flex justify-between items-center py-2 shadow-md shadow-green-300 dark:shadow-green-500">
