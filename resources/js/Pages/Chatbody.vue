@@ -18,7 +18,7 @@ function submit(url){
 
 <template>
     <div class="bg-transparent overflow-y-scroll flex-grow max-w-4xl w-full mx-auto">
-        <div class="bg-transparent py-7 overflow-y-auto" id="chat_body">
+        <div class="bg-transparent py-3 overflow-y-auto" id="chat_body">
             <div class="flex flex-col gap-4 justify-center" v-if="form.chatMessages.length == 0">
                 <div class="dark:text-green-100 text-green-800 mt-6">
                     <h1 class="text-4xl font-extrabold leading-tight">
@@ -31,7 +31,7 @@ function submit(url){
                 </div>
                 <img src="/style_images/doa.png" class="w-10vw h-10vw rounded-full mt-2 mx-auto object-cover shadow-lg border-2 border-gray-300 dark:border-green-500" alt="doa">
             </div>
-            <div v-for="(chat, index) in form.chatMessages" :key="index">
+            <div v-for="(chat, index) in form.chatMessages" :key="index" class="px-7">
                 <div v-if="chat.userMessage" class="flex items-center justify-end mb-4 gap-3">
                     <div class="bg-blue-500 dark:bg-blue-600 p-3 rounded-lg shadow-md shadow-gray-700 text-white">
                         <p class="text-sm">{{ chat.userMessage }}</p>
