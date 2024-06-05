@@ -92,7 +92,7 @@ defineProps({
                 </main>
 
                 <footer class="py-10 text-center text-sm text-gray-600 dark:text-gray-400">
-                    © 2024 Thu Ta. All rights reserved.
+                    Copyright © 2024 Department of Agriculture. All Rights Reserved.
                 </footer>
             </div>
         </div>
