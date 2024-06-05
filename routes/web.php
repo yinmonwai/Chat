@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
@@ -47,6 +48,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [ChatController::class, 'index'])->middleware('verified')->name('dashboard');
     Route::delete('/delete', [ChatController::class, 'delete_topic'])->name('del_topic');
     Route::patch('/update', [ChatController::class, 'update_topic'])->name('update_topic');
+
+    //admin
+    Route::get('/admin_dash', [AdminController::class, 'index'])->name('admin_dash');
 });
 
 
