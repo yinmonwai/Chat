@@ -15,7 +15,13 @@ class UserSeeder extends Seeder
     {
         User::create([
             'name' => 'Thu Ta',
+            'email' => 'user@gmail.com',
+            'password' => bcrypt('123'),
+        ]);
+        User::create([
+            'name' => 'Tbeatz',
             'email' => 'admin@gmail.com',
+            'is_admin' => true,
             'password' => bcrypt('123'),
         ]);
     }

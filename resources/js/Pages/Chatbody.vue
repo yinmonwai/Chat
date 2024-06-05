@@ -25,10 +25,10 @@ function submit(url){
                         {{ 'မင်္ဂလာပါ ' + ($page.props.auth.user ? $page.props.auth.user.name : '') + '။' }}
                     </h1>
                     <p class="text-lg mt-2">
-                        ငါ မင်းကို ဘယ်လိုကူညီရမလဲ...
+                        စိုက်ပျိုး‌ရေးဦးစီးဌာန၏ e-Extension ကဏ္ဍမှကြိုဆိုပါတယ်။ လူကြီးမင်းလေ့လာလိုသောအကြောင်းအရာများကို အောက်ပါကဏ္ဍများတွင်ဝင်ရောက်လေ့လာနိုင်ပါတယ်။ ...
                     </p>
                 </div>
-                <img src="/style_images/doa.png" class="w-36 h-36 rounded-full mt-2 mx-auto object-cover shadow-lg border-2 border-gray-300 dark:border-green-500" alt="doa">
+                <img src="/style_images/doa.png" class="w-10vw h-10vw rounded-full mt-2 mx-auto object-cover shadow-lg border-2 border-gray-300 dark:border-green-500" alt="doa">
             </div>
             <div v-for="(chat, index) in form.chatMessages" :key="index">
                 <div v-if="chat.userMessage" class="flex items-center justify-end mb-4 gap-3">
@@ -48,39 +48,47 @@ function submit(url){
             </div>
         </div>
     </div>
-    <div class="flex items-center justify-center gap-3 mb-8 w-7/12 mx-auto" v-if="form.chatMessages.length == 0">
-        <a href="https://www.doa.gov.mm" class="flex flex-col items-center gap-5 w-1/4 p-9 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စပါးနှင့်အခြားနှံစားသီးနှံများ">
-            <!-- <h5 class="text-sm font-semibold text-green-900 dark:text-green-300 truncate" title="စပါးနှင့်အခြားနှံစားသီးနှံများ">စပါးနှင့်အခြားနှံစားသီးနှံများ</h5> -->
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-12 dark:text-blue-500 text-blue-700">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
+    <div class="flex items-center justify-center gap-3 w-7/12 mx-auto" v-if="form.chatMessages.length == 0">
+        <a href="https://www.doa.gov.mm" class="flex flex-col justify-center items-center gap-4 w-1/4 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စိုက်ပျိုးရေးကဏ္ဍစုံလင် DOA Website">
+            <h5 class="flex flex-col gap-1 w-full text-sm font-semibold text-green-900 dark:text-green-300 truncate pb-1 text-center" title="စိုက်ပျိုးရေးကဏ္ဍစုံလင် DOA Website">
+                <span>စိုက်ပျိုးရေးကဏ္ဍစုံလင်</span>
+                <span>DOA Website</span>
+            </h5>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-9 dark:text-blue-500 text-blue-700" title="စိုက်ပျိုးရေးကဏ္ဍစုံလင် DOA Website">
+                <path d="M21.721 12.752a9.711 9.711 0 0 0-.945-5.003 12.754 12.754 0 0 1-4.339 2.708 18.991 18.991 0 0 1-.214 4.772 17.165 17.165 0 0 0 5.498-2.477ZM14.634 15.55a17.324 17.324 0 0 0 .332-4.647c-.952.227-1.945.347-2.966.347-1.021 0-2.014-.12-2.966-.347a17.515 17.515 0 0 0 .332 4.647 17.385 17.385 0 0 0 5.268 0ZM9.772 17.119a18.963 18.963 0 0 0 4.456 0A17.182 17.182 0 0 1 12 21.724a17.18 17.18 0 0 1-2.228-4.605ZM7.777 15.23a18.87 18.87 0 0 1-.214-4.774 12.753 12.753 0 0 1-4.34-2.708 9.711 9.711 0 0 0-.944 5.004 17.165 17.165 0 0 0 5.498 2.477ZM21.356 14.752a9.765 9.765 0 0 1-7.478 6.817 18.64 18.64 0 0 0 1.988-4.718 18.627 18.627 0 0 0 5.49-2.098ZM2.644 14.752c1.682.971 3.53 1.688 5.49 2.099a18.64 18.64 0 0 0 1.988 4.718 9.765 9.765 0 0 1-7.478-6.816ZM13.878 2.43a9.755 9.755 0 0 1 6.116 3.986 11.267 11.267 0 0 1-3.746 2.504 18.63 18.63 0 0 0-2.37-6.49ZM12 2.276a17.152 17.152 0 0 1 2.805 7.121c-.897.23-1.837.353-2.805.353-.968 0-1.908-.122-2.805-.353A17.151 17.151 0 0 1 12 2.276ZM10.122 2.43a18.629 18.629 0 0 0-2.37 6.49 11.266 11.266 0 0 1-3.746-2.504 9.754 9.754 0 0 1 6.116-3.985Z" />
             </svg>
             <!-- <img class="rounded-full w-12 h-12" src="/style_images/rice.png" alt="" title="စပါးနှင့်အခြားနှံစားသီးနှံများ"> -->
         </a>
-        <a href="https://www.doa.gov.mm/fes" class="flex flex-col items-center gap-5 w-1/4 p-9 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="ပဲမျိုးစုံ">
-            <!-- <h5 class="text-sm font-semibold text-green-900 dark:text-green-300 truncate" title="ပဲမျိုးစုံ">ပဲမျိုးစုံ</h5> -->
-            <img class="rounded-full w-12 h-12" src="/style_images/rice.png" alt="" title="စပါးနှင့်အခြားနှံစားသီးနှံများ">
-            <!-- <img class="rounded-full w-12 h-12" src="/style_images/bean.png" alt="" title="ပဲမျိုးစုံ"> -->
+        <a href="https://www.doa.gov.mm/fes" class="flex flex-col items-center gap-4 w-1/4 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စိုက်ပျိုးနည်းပညာများ">
+            <h5 class="flex flex-col gap-1 w-full text-sm font-semibold text-green-900 dark:text-green-300 truncate pb-1 text-center" title="စိုက်ပျိုးနည်းပညာများ">
+                <span>စိုက်ပျိုးရေး</span>
+                <span>နည်းပညာများ</span>
+            </h5>
+            <img class="rounded-full w-9 h-9" src="/style_images/rice.png" alt="" title="စိုက်ပျိုးနည်းပညာများ">
         </a>
-        <a href="https://www.doa.gov.mm/mis_market/index.php?route=market/weekly_crop_price_by_seller&filter_seller=4" class="flex flex-col items-center gap-5 w-1/4 p-9 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="ဆီထွက်သီးနှံများ">
-            <!-- <h5 class="text-sm font-semibold text-green-900 dark:text-green-300 truncate" title="ဆီထွက်သီးနှံများ">ဆီထွက်သီးနှံများ</h5> -->
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-12 dark:text-green-400 text-green-700">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        <a href="https://www.doa.gov.mm/mis_market/index.php?route=market/weekly_crop_price_by_seller&filter_seller=4" class="flex flex-col items-center gap-4 w-1/4 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စိုက်ပျိုးရေးစျေးကွက် သတင်းအချက်အလက်များ">
+            <h5 class="w-full text-sm font-semibold text-green-900 dark:text-green-300 truncate pb-1 text-center flex flex-col gap-1" title="စိုက်ပျိုးရေးစျေးကွက် သတင်းအချက်အလက်များ">
+                <span>စိုက်ပျိုးရေးစျေးကွက်</span>
+                <span>သတင်းအချက်အလက်များ</span>
+            </h5>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-9 dark:text-green-400 text-green-700" title="စိုက်ပျိုးရေးစျေးကွက် သတင်းအချက်အလက်များ">
+                <path d="M10.464 8.746c.227-.18.497-.311.786-.394v2.795a2.252 2.252 0 0 1-.786-.393c-.394-.313-.546-.681-.546-1.004 0-.323.152-.691.546-1.004ZM12.75 15.662v-2.824c.347.085.664.228.921.421.427.32.579.686.579.991 0 .305-.152.671-.579.991a2.534 2.534 0 0 1-.921.42Z" />
+                <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v.816a3.836 3.836 0 0 0-1.72.756c-.712.566-1.112 1.35-1.112 2.178 0 .829.4 1.612 1.113 2.178.502.4 1.102.647 1.719.756v2.978a2.536 2.536 0 0 1-.921-.421l-.879-.66a.75.75 0 0 0-.9 1.2l.879.66c.533.4 1.169.645 1.821.75V18a.75.75 0 0 0 1.5 0v-.81a4.124 4.124 0 0 0 1.821-.749c.745-.559 1.179-1.344 1.179-2.191 0-.847-.434-1.632-1.179-2.191a4.122 4.122 0 0 0-1.821-.75V8.354c.29.082.559.213.786.393l.415.33a.75.75 0 0 0 .933-1.175l-.415-.33a3.836 3.836 0 0 0-1.719-.755V6Z" clip-rule="evenodd" />
             </svg>
-            <!-- <img class="rounded-full w-12 h-12" src="/style_images/oil.png" alt="" title="ဆီထွက်သီးနှံများ"> -->
         </a>
-        <a href="https://www.doa.gov.mm/elibrary_new" class="flex flex-col items-center gap-5 w-1/4 p-9 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="ဥယျာဉ်ခြံသီးနှံများ">
-            <!-- <h5 class="text-sm font-semibold text-green-900 dark:text-green-300 truncate" title="ဥယျာဉ်ခြံသီးနှံများ">ဥယျာဉ်ခြံသီးနှံများ</h5> -->
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-12 dark:text-red-500 text-red-700">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+        <a href="https://www.doa.gov.mm/elibrary_new" class="flex flex-col items-center gap-4 w-1/4 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စာအုပ်များဖတ်ရှုရန် e-library">
+            <h5 class="w-full text-sm font-semibold text-green-900 dark:text-green-300 truncate pb-1 text-center flex flex-col gap-1" title="စာအုပ်များဖတ်ရှုရန် e-library">
+                <span>စာအုပ်များဖတ်ရှုရန်</span>
+                <span>e-library</span>
+            </h5>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-9 dark:text-red-500 text-red-700" title="စာအုပ်များဖတ်ရှုရန် e-library">
+                <path d="M11.25 4.533A9.707 9.707 0 0 0 6 3a9.735 9.735 0 0 0-3.25.555.75.75 0 0 0-.5.707v14.25a.75.75 0 0 0 1 .707A8.237 8.237 0 0 1 6 18.75c1.995 0 3.823.707 5.25 1.886V4.533ZM12.75 20.636A8.214 8.214 0 0 1 18 18.75c.966 0 1.89.166 2.75.47a.75.75 0 0 0 1-.708V4.262a.75.75 0 0 0-.5-.707A9.735 9.735 0 0 0 18 3a9.707 9.707 0 0 0-5.25 1.533v16.103Z" />
             </svg>
-
-            <!-- <img class="rounded-full w-12 h-12" src="/style_images/garden.png" alt="" title="ဥယျာဉ်ခြံသီးနှံများ"> -->
         </a>
-        <!-- <a href="https://www.doa.gov.mm/fes/index.php?route=cms/category&path=13_20" class="flex flex-col items-center gap-5 w-1/5 p-5 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စက်မှုကုန်ကြမ်းသီးနှံများ">
-            <h5 class="text-sm font-semibold text-green-900 dark:text-green-300 truncate" title="စက်မှုကုန်ကြမ်းသီးနှံများ">စက်မှုကုန်ကြမ်းသီးနှံများ</h5>
-            <img class="rounded-full w-12 h-12" src="/style_images/raw.png" alt="" title="စက်မှုကုန်ကြမ်းသီးနှံများ">
-        </a> -->
     </div>
+    <p class="text-center text-sm dark:text-green-100 text-green-800 mt-4 mb-3 font-semibold"  v-if="form.chatMessages.length == 0">
+        ထပ်မံသိရှိလိုသောအကြောင်းအရာများကို Chatbot တွင်ဆက်လက်မေးမြန်းနိုင်ပါတယ်...
+    </p>
     <form @submit.prevent="submit(route().current())" class="flex items-center justify-center gap-2 w-7/12 mx-auto">
         <input type="text" v-model="form.message" placeholder="Type your message here..." class="w-full bg-gray-100 dark:bg-gray-700 text-black dark:text-white rounded-full px-4 py-2 focus:outline-none focus:ring-blue-600 dark:focus:ring-blue-500" />
         <button type="submit" :disabled="form.processing" class="bg-green-500 text-white px-3 py-3 rounded-full hover:bg-green-600 focus:outline-none focus-visible:ring focus-visible:ring-green-500 dark:bg-green-600 dark:hover:bg-green-700 dark:focus-visible:ring dark:focus-visible:ring-green-700">
@@ -90,6 +98,6 @@ function submit(url){
         </button>
     </form>
     <footer class="py-3 text-center text-sm text-gray-600 dark:text-gray-400">
-        © 2024 Thu Ta. All rights reserved.
+        Copyright © 2024 Department of Agriculture. All Rights Reserved.
     </footer>
 </template>

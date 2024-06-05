@@ -84,14 +84,14 @@ function switch_chat(id){
                         <ApplicationLogo class="w-25 h-12 dark:fill-green-600 fill-green-500 text-gray-500 hover:text-green-600 animate-disco-light ml-10" />
                     </Link>
                     <div class="flex flex-row items-center justify-center gap-3 mr-10">
-                        <!-- <Link
+                        <Link
                             :href="'/'"
                             class="text-sm rounded-full p-2 text-white font-arial dark:text-white bg-orange-500 dark:bg-orange-600 border border-transparent hover:border-orange-300 dark:hover:border-orange-700 transition duration-200 hover:text-white dark:hover:text-white focus:outline-none"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
                             </svg>
-                        </Link> -->
+                        </Link>
                         <ThemeSwitcher />
                     </div>
                 </div>
