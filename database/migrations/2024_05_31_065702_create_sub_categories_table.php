@@ -12,15 +12,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('answers', function (Blueprint $table) {
+        Schema::create('sub_categories', function (Blueprint $table) {
             $table->id();
-            $table->text('keyword');
-            $table->text('name');
+            $table->text('name')->nullable();
             $table->timestamps();
         });
-
-        // DB::statement('ALTER TABLE answers ADD FULLTEXT(name)');
-        DB::statement('ALTER TABLE answers ADD FULLTEXT(keyword)');
+        DB::statement('ALTER TABLE sub_categories ADD FULLTEXT(name)');
     }
 
     /**
@@ -28,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('answers');
+        Schema::dropIfExists('sub_categories');
     }
 };

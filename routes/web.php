@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ChatController;
+use App\Http\Controllers\ParentCategoryController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
@@ -50,7 +51,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/update', [ChatController::class, 'update_topic'])->name('update_topic');
 
     //admin
-    Route::get('/admin_dash', [AdminController::class, 'index'])->name('admin_dash');
+    Route::resource('parent_category', ParentCategoryController::class);
 });
 
 

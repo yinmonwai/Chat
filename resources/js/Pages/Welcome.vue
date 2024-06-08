@@ -24,9 +24,9 @@ defineProps({
                         <ThemeSwitcher />
                         <template v-if="canLogin">
                             <Link
-                                v-if="$page.props.auth.user"
+                                v-if="$page.props.auth.user && $page.props.auth.user.is_admin == false"
                                 :href="route('dashboard')"
-                                class="rounded-md px-4 py-2 text-black dark:text-white bg-green-500 dark:bg-green-600 border border-transparent hover:border-gray-300 dark:hover:border-gray-700 transition duration-200 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none focus-visible:ring-[#FF2D20] dark:focus-visible:ring-[#FF2D20]"
+                                class="rounded-md px-4 py-2 text-white dark:text-white bg-green-500 dark:bg-green-600 border border-transparent hover:border-gray-300 dark:hover:border-gray-700 transition duration-200 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none focus-visible:ring-[#FF2D20] dark:focus-visible:ring-[#FF2D20]"
                             >
                                 Dashboard
                             </Link>
