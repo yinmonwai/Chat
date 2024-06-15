@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
             ParentCategorySeeder::class,
             ChildCategorySeeder::class,
             SubCategorySeeder::class,
-            AnswerSeeder::class,
+            // AnswerSeeder::class,
         ]);
     }
 }

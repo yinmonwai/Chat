@@ -13,7 +13,7 @@ import { useForm } from '@inertiajs/vue3';
     const emit = defineEmits(['modal_close']);
 
     const form = useForm({
-        name : props.parent_category ? props.parent_category.name : '',
+        name : props.parent_category ? (props.parent_category.name ? props.parent_category.name : '') : '',
     })
 
     function submit(state, id){

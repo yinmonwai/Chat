@@ -1,9 +1,12 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AnswerController;
 use App\Http\Controllers\ChatController;
+use App\Http\Controllers\ChildCategoryController;
 use App\Http\Controllers\ParentCategoryController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SubCategoryController;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -52,6 +55,9 @@ Route::middleware('auth')->group(function () {
 
     //admin
     Route::resource('parent_category', ParentCategoryController::class);
+    Route::resource('child_category', ChildCategoryController::class);
+    Route::resource('sub_category', SubCategoryController::class);
+    Route::resource('answer', AnswerController::class);
 });
 
 

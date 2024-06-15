@@ -17,6 +17,7 @@ return new class extends Migration
     {
         Schema::create('answers', function (Blueprint $table) {
             $table->id();
+            $table->text('keyword')->nullable();
             $table->longText('name');
             $table->foreignIdFor(ParentCategory::class)->nullable()->constrained()->cascadeOnDelete();
             $table->foreignIdFor(ChildCategory::class)->nullable()->constrained()->cascadeOnDelete();
