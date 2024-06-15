@@ -128,7 +128,7 @@ class ChatController extends Controller
         // Get the first answer
         $answer = $answers->first();
 
-        dd($answers);
+        // dd($answers);
 
         if ($request->url == 'dashboard') {
             $user_id = auth()->user()->id;
