@@ -19,7 +19,7 @@ defineProps({
         <div class="min-h-screen flex flex-col items-center justify-center">
             <div class="w-full max-w-3xl px-6">
                 <header class="flex justify-between items-center py-10">
-                    <h1 class="text-3xl font-bold">Hello User!</h1>
+                    <h1 class="md:text-3xl font-bold">Hello User!</h1>
                     <nav class="flex flex-row gap-2">
                         <ThemeSwitcher />
                         <template v-if="canLogin">
