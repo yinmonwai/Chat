@@ -55,7 +55,7 @@ import SelectInput from '../SelectInput.vue';
                     <div class="grid gap-4 mb-4 grid-cols-2">
                         <div class="col-span-2">
                             <div class="flex items-center gap-1">
-                                <InputLabel for="keyword" value="Keyword" />
+                                <InputLabel for="Title" value="Title" />
                                 <ValidateTransition>
                                     <InputError :message="form.errors.keyword" />
                                 </ValidateTransition>

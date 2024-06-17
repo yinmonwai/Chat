@@ -179,7 +179,7 @@ import BounceTransition from '@/Transitions/BounceTransition.vue';
                                     </div>
                                 </th>
                                 <th scope="col" class="px-6 py-3">ID</th>
-                                <th scope="col" class="px-6 py-3">Keyword</th>
+                                <th scope="col" class="px-6 py-3">Title</th>
                                 <th scope="col" class="px-6 py-3">Parent Category</th>
                                 <th scope="col" class="px-6 py-3">Child Category</th>
                                 <th scope="col" class="px-6 py-3">Sub Category</th>

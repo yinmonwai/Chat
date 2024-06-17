@@ -28,16 +28,16 @@
         }, props.speed);
     };
 
-        onMounted(() => {
-            if (props.trigger) {
-                typeWriterEffect();
-            } else {
-                displayedText.value = props.text;
-            }
-        });
+    onMounted(() => {
+        if (props.trigger) {
+            typeWriterEffect();
+        } else {
+            displayedText.value = props.text;
+        }
+    });
 </script>
 
 <template>
-    <p class="text-sm font-arial font-semibold">{{ displayedText }}</p>
+    <p class="text-sm font-arial font-semibold" v-html="displayedText"></p>
 </template>
 
