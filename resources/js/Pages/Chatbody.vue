@@ -21,7 +21,7 @@ function submit(url){
         <div class="bg-transparent py-3" id="chat_body">
 
             <div class="flex flex-col gap-10 justify-center" v-if="form.chatMessages.length == 0">
-                <div class="dark:text-green-100 text-green-800 mt-6 md:mx-auto">
+                <div class="dark:text-green-100 text-green-800 mt-6 mx-5 md:mx-auto">
                     <h1 class="md:text-4xl text-2xl font-extrabold leading-tight">
                         {{ 'မင်္ဂလာပါ ' + ($page.props.auth.user ? $page.props.auth.user.name : '') + '။' }}
                     </h1>
@@ -30,7 +30,7 @@ function submit(url){
                         စိုက်ပျိုး‌ရေးဦးစီးဌာန၏ e-Extension ကဏ္ဍမှကြိုဆိုပါတယ်။ လူကြီးမင်းလေ့လာလိုသောအကြောင်းအရာများကို အောက်ပါကဏ္ဍများတွင်ဝင်ရောက်လေ့လာနိုင်ပါတယ်...
                     </p>
                 </div>
-                <img src="/style_images/doa.png" class="w-10vw h-10vw rounded-full mt-2 mx-auto object-cover shadow-lg border-2 border-gray-300 dark:border-green-500" alt="doa">
+                <img src="/style_images/doa.png" class="w-10vw h-10vw rounded-full mt-2 mx-auto object-cover shadow-lg border-2 border-gray-300 dark:border-green-500 hidden md:block" alt="doa">
             </div>
 
             <!-- <div v-if="form.chatMessages.length == 0" class="md:mx-12">
@@ -107,7 +107,7 @@ function submit(url){
         </a>
     </div>
 
-    <form @submit.prevent="submit(route().current())" class="flex flex-col items-center justify-center gap-3 md:w-7/12 md:mx-auto">
+    <form @submit.prevent="submit(route().current())" class="flex flex-col items-center justify-center gap-3 md:w-7/12 md:mx-auto mx-5 md:p-0">
         <p class="text-lg dark:text-green-100 text-green-800 mt-4 mb-1 w-full flex flex-row gap-2" v-if="form.chatMessages.length == 0">
             <span>➢</span> ထပ်မံသိရှိလိုသောအကြောင်းအရာများကို Chatbot တွင်ဆက်လက်မေးမြန်းနိုင်ပါတယ်...
         </p>
@@ -120,7 +120,7 @@ function submit(url){
             </button>
         </div>
     </form>
-    <footer class="py-3 text-center text-sm text-gray-600 dark:text-gray-400">
+    <footer class="py-1 text-center text-sm text-gray-600 dark:text-gray-400">
         Copyright © 2024 Department of Agriculture. All Rights Reserved.
     </footer>
 </template>
