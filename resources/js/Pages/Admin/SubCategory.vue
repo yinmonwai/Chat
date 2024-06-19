@@ -123,7 +123,7 @@ import BounceTransition from '@/Transitions/BounceTransition.vue';
 
 </script>
 <template>
-    <Head title="Sub Category" />
+    <Head title="Third Keyword" />
     <AuthenticatedLayout>
         <BounceTransition>
             <div v-if="$page.props.flash.message" class="fixed top-12 right-4 z-50 p-5">
@@ -161,7 +161,7 @@ import BounceTransition from '@/Transitions/BounceTransition.vue';
                             <svg class="h-5 w-5 mr-1" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <path clip-rule="evenodd" fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" />
                             </svg>
-                            Add Category
+                            Add Keyword
                         </button>
                     </div>
                 </div>
@@ -176,7 +176,7 @@ import BounceTransition from '@/Transitions/BounceTransition.vue';
                                     </div>
                                 </th>
                                 <th scope="col" class="px-6 py-3">ID</th>
-                                <th scope="col" class="px-6 py-3">Sub Category</th>
+                                <th scope="col" class="px-6 py-3">Third Keyword</th>
                                 <th scope="col" class="px-6 py-3">Actions</th>
                             </tr>
                         </thead>

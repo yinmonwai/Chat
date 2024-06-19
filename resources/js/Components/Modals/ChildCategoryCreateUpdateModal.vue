@@ -34,7 +34,7 @@ import { useForm } from '@inertiajs/vue3';
             <div class="relative bg-white rounded-lg shadow dark:bg-gray-800">
                 <div class="flex items-center justify-between p-4 md:p-4 border-b rounded-t dark:border-gray-900 bg-green-700 dark:bg-green-600">
                     <h3 class="text-lg font-semibold text-white dark:text-gray-200">
-                        {{state == 'create' ? 'Create New' : 'Edit'}} Child Category
+                        {{state == 'create' ? 'Create New' : 'Edit'}} Second Keyword
                     </h3>
                     <button type="button" @click="$emit('modal_close')" class="text-gray-200 bg-transchild hover:bg-green-600 hover:text-gray-100 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-green-700 dark:hover:text-gray-100" data-modal-toggle="crud-modal">
                         <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
@@ -57,7 +57,7 @@ import { useForm } from '@inertiajs/vue3';
                                 id="name"
                                 v-model="form.name"
                                 class="mt-1 block w-full"
-                                placeholder="Type child category name"
+                                placeholder="Type second keyword name"
                                 @input="form.clearErrors('name')"
                                 required
                             />

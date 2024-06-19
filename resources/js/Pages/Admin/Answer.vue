@@ -180,9 +180,9 @@ import BounceTransition from '@/Transitions/BounceTransition.vue';
                                 </th>
                                 <th scope="col" class="px-6 py-3">ID</th>
                                 <th scope="col" class="px-6 py-3">Title</th>
-                                <th scope="col" class="px-6 py-3">Parent Category</th>
-                                <th scope="col" class="px-6 py-3">Child Category</th>
-                                <th scope="col" class="px-6 py-3">Sub Category</th>
+                                <th scope="col" class="px-6 py-3">First Keyword</th>
+                                <th scope="col" class="px-6 py-3">Second Keyword</th>
+                                <th scope="col" class="px-6 py-3">Third Keyword</th>
                                 <th scope="col" class="px-6 py-3">Actions</th>
                             </tr>
                         </thead>

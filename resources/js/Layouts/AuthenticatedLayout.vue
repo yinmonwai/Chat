@@ -88,19 +88,19 @@ function delete_topic(){
                                 :class="route().current('parent_category.index')
                                 ? 'inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-sans rounded-md text-white dark:text-white bg-green-600 dark:bg-green-700 hover:text-gray-100 dark:hover:text-gray-200 focus:outline-none transition ease-in-out duration-150'
                                 : 'inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-sans rounded-md text-white dark:text-gray-100 bg-blue-500 dark:bg-blue-600 hover:text-gray-100 dark:hover:text-gray-200 focus:outline-none transition ease-in-out duration-150'">
-                                    Parent Category
+                                    First Keyword
                             </Link>
                             <Link :href="route('child_category.index')"
                                 :class="route().current('child_category.index')
                                 ? 'inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-sans rounded-md text-white dark:text-white bg-green-600 dark:bg-green-700 hover:text-gray-100 dark:hover:text-gray-200 focus:outline-none transition ease-in-out duration-150'
                                 : 'inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-sans rounded-md text-white dark:text-gray-100 bg-blue-500 dark:bg-blue-600 hover:text-gray-100 dark:hover:text-gray-200 focus:outline-none transition ease-in-out duration-150'">
-                                    Child Category
+                                    Second Keyword
                             </Link>
                             <Link :href="route('sub_category.index')"
                                 :class="route().current('sub_category.index')
                                 ? 'inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-sans rounded-md text-white dark:text-white bg-green-600 dark:bg-green-700 hover:text-gray-100 dark:hover:text-gray-200 focus:outline-none transition ease-in-out duration-150'
                                 : 'inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-sans rounded-md text-white dark:text-gray-100 bg-blue-500 dark:bg-blue-600 hover:text-gray-100 dark:hover:text-gray-200 focus:outline-none transition ease-in-out duration-150'">
-                                    Sub Category
+                                    Third Keyword
                             </Link>
                             <Link :href="route('answer.index')"
                                 :class="route().current('answer.index')

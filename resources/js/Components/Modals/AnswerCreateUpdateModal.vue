@@ -83,7 +83,7 @@ import SelectInput from '../SelectInput.vue';
                                 class="mt-1 block w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm">
                             </textarea>
                             <div class="flex items-center gap-1 my-2">
-                                <InputLabel for="parent_category" value="Parent Category" />
+                                <InputLabel for="parent_category" value="First Keyword" />
                                 <ValidateTransition>
                                     <InputError :message="form.errors.parent_category_id" />
                                 </ValidateTransition>
@@ -96,7 +96,7 @@ import SelectInput from '../SelectInput.vue';
                                 title="Select an option..."
                             />
                             <div class="flex items-center gap-1 my-2">
-                                <InputLabel for="child_category" value="Child Category" />
+                                <InputLabel for="child_category" value="Second Keyword" />
                                 <ValidateTransition>
                                     <InputError :message="form.errors.child_category_id" />
                                 </ValidateTransition>
@@ -109,7 +109,7 @@ import SelectInput from '../SelectInput.vue';
                                 title="Select an option..."
                             />
                             <div class="flex items-center gap-1 my-2">
-                                <InputLabel for="sub_category" value="Sub Category" />
+                                <InputLabel for="sub_category" value="Third Keyword" />
                                 <ValidateTransition>
                                     <InputError :message="form.errors.sub_category_id" />
                                 </ValidateTransition>
