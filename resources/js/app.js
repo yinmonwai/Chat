@@ -1,6 +1,16 @@
 import './bootstrap';
 import '../css/app.css';
 import 'flowbite';
+import 'tinymce/tinymce';
+import 'tinymce/skins/ui/oxide/skin.min.css';
+// import 'tinymce/skins/content/default/content.min.css';
+// import 'tinymce/skins/content/default/content.css';
+import 'tinymce/icons/default/icons';
+import 'tinymce/themes/silver/theme';
+import 'tinymce/models/dom/model';
+import 'tinymce/plugins/lists/plugin';
+// import 'tinymce/plugins/table/plugin';
+import 'tinymce/skins/ui/oxide/skin.js';
 
 import { createApp, h } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';

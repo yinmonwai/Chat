@@ -36,8 +36,17 @@
         }
     });
 </script>
+<style>
+    #chatbody_container ul {
+        list-style-type: disc;
+    }
+    #chatbody_container ol {
+        list-style-type: decimal;
+    }
+</style>
 
 <template>
-    <p class="text-sm font-arial font-semibold" v-html="displayedText"></p>
+    <div class="text-sm font-arial font-semibold text-white px-3" v-html="displayedText" id="chatbody_container">
+    </div>
 </template>
 

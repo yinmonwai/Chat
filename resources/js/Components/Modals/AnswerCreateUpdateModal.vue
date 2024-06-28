@@ -5,6 +5,7 @@ import TextInput from '@/Components/TextInput.vue';
 import ValidateTransition from '@/Transitions/ValidateTransition.vue';
 import { useForm } from '@inertiajs/vue3';
 import SelectInput from '../SelectInput.vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 
     const props = defineProps({
         state: String,
@@ -35,6 +36,81 @@ import SelectInput from '../SelectInput.vue';
             }
         });
     }
+    const content = ref('');
+    function addDarkModeStyles() {
+        const style = document.createElement('style');
+        style.id = 'tinymce-dark-mode';
+        style.innerHTML = `
+            .tox-editor-header {
+                background-color: #323b4b !important;
+                color: #ffffff !important;
+            }
+
+            .tox .tox-tinymce {
+                background-color: #111827 !important;
+            }
+
+            .tox .tox-toolbar, .tox .tox-menubar {
+                background-color: #323b4b !important;
+                color: #ffffff !important;
+            }
+            .tox-mbtn{
+                background-color: #323b4b !important;
+                color: #ffffff !important;
+            }
+            .tox .tox-statusbar {
+                background-color: #323b4b !important;
+                color: #ffffff !important;
+            }
+        `;
+        document.head.appendChild(style);
+    };
+    const initializeTinyMCE = () => {
+        const darkMode = localStorage.getItem('dark_mode');
+        const darkModeStyle = `
+            .mce-content-body {
+                background-color: #111827 !important;
+                color: #ffffff !important;
+            }
+        `
+
+        if (darkMode == 'true') {
+            addDarkModeStyles();
+        }
+        tinymce.init({
+            selector: '#tinymce',
+            skin: false,
+            content_css: false,
+            branding: false, // Remove TinyMCE branding
+            content_style: darkMode == 'true' ? darkModeStyle : '',
+            plugins: 'lists', // Add plugins for lists and tables
+            toolbar: 'undo redo | formatselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | table', // Add toolbar buttons
+            setup: (editor) => {
+                editor.on('change', () => {
+                    form.name = editor.getContent();
+                });
+            },
+        });
+    };
+
+    onMounted(() => {
+        initializeTinyMCE();
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .tox-statusbar__path {
+                display: none !important;
+            }
+            .tox-promotion {
+                display: none !important;
+            }`;
+        document.head.appendChild(style);
+    });
+
+    onBeforeUnmount(() => {
+        if (tinymce.get('tinymce')) {
+            tinymce.get('tinymce').remove();
+        }
+    });
 </script>
 <template>
     <div id="answer_modal" tabindex="-1" aria-hidden="true" class="flex bg-black bg-opacity-50 overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full inset-0 h-full">
@@ -77,7 +153,7 @@ import SelectInput from '../SelectInput.vue';
                             </div>
                             <textarea
                                 v-model="form.name"
-                                id="answer_name"
+                                id="tinymce"
                                 cols="30"
                                 rows="10"
                                 class="mt-1 block w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm">
