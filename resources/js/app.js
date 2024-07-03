@@ -9,7 +9,7 @@ import 'tinymce/icons/default/icons';
 import 'tinymce/themes/silver/theme';
 import 'tinymce/models/dom/model';
 import 'tinymce/plugins/lists/plugin';
-// import 'tinymce/plugins/table/plugin';
+// import 'tinymce/plugins/image/plugin';
 import 'tinymce/skins/ui/oxide/skin.js';
 
 import { createApp, h } from 'vue';

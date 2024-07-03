@@ -81,17 +81,45 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
             selector: '#tinymce',
             skin: false,
             content_css: false,
-            branding: false, // Remove TinyMCE branding
+            branding: false,
             content_style: darkMode == 'true' ? darkModeStyle : '',
-            plugins: 'lists', // Add plugins for lists and tables
-            toolbar: 'undo redo | formatselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | table', // Add toolbar buttons
+            plugins: 'lists', // Include image plugin
+            toolbar: 'undo redo | formatselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | table | image', // Add image button to toolbar
             setup: (editor) => {
                 editor.on('change', () => {
                     form.name = editor.getContent();
                 });
+
+                // Add image handler
+                editor.ui.registry.addButton('image', {
+                    icon: 'image',
+                    tooltip: 'Insert image',
+                    onAction: () => {
+                        openImageUploader(editor);
+                    }
+                });
             },
         });
     };
+
+    function openImageUploader(editor) {
+        var input = document.createElement('input');
+        input.setAttribute('type', 'file');
+        input.setAttribute('accept', 'image/*');
+
+        input.onchange = function () {
+            var file = this.files[0];
+            if (file) {
+                var reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = function (e) {
+                    var base64Url = e.target.result;
+                    editor.insertContent('<img src="' + base64Url + '">');
+                };
+            }
+        };
+        input.click();
+    }
 
     onMounted(() => {
         initializeTinyMCE();

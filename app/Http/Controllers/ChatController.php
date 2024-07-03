@@ -8,6 +8,7 @@ use App\Models\HistoryDate;
 use App\Models\HistoryTopic;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
 use function PHPUnit\Framework\isEmpty;
@@ -41,6 +42,7 @@ class ChatController extends Controller
     public function chat(Request $request){
 
         $userInput = $request->message;
+        Log::info('User input: '. $userInput);
         $answers = Answer::with(['parent_category', 'child_category', 'sub_category'])
                     ->where(function ($query) use ($userInput) {
                         $query->whereHas('parent_category', function ($query) use ($userInput) {
@@ -53,6 +55,7 @@ class ChatController extends Controller
                             $query->whereRaw("MATCH(name) AGAINST(? IN NATURAL LANGUAGE MODE) > 0", [$userInput]);
                         });
                     })->get();
+        Log::info('Answers: '. $answers);
 
         // Calculate relevance score
         $answers = $answers->map(function($answer) use ($userInput) {

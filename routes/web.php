@@ -15,8 +15,6 @@ use Inertia\Inertia;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
@@ -29,6 +27,8 @@ Route::get('/guest', function(){
     return Inertia::render('Dashboard', [
         'message' => $message,
         'answer' => $answer,
+        'canLogin' => Route::has('login'),
+        'canRegister' => Route::has('register'),
     ]);
 })->name('guest');
 

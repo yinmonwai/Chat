@@ -2,15 +2,6 @@
 import ThemeSwitcher from '@/Components/ThemeSwitcher.vue';
 import { Head, Link } from '@inertiajs/vue3';
 
-defineProps({
-    canLogin: {
-        type: Boolean,
-    },
-    canRegister: {
-        type: Boolean,
-    },
-});
-
 </script>
 
 <template>
@@ -22,38 +13,12 @@ defineProps({
                     <h1 class="md:text-3xl font-bold">Hello User!</h1>
                     <nav class="flex flex-row gap-2">
                         <ThemeSwitcher />
-                        <template v-if="canLogin">
-                            <Link
-                                v-if="$page.props.auth.user && $page.props.auth.user.is_admin == false"
-                                :href="route('dashboard')"
-                                class="rounded-md px-4 py-2 text-white dark:text-white bg-green-500 dark:bg-green-600 border border-transparent hover:border-gray-300 dark:hover:border-gray-700 transition duration-200 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none focus-visible:ring-[#FF2D20] dark:focus-visible:ring-[#FF2D20]"
-                            >
-                                Dashboard
-                            </Link>
-
-                            <template v-else>
-                                <Link
-                                    :href="route('login')"
-                                    class="rounded-md px-4 py-2 text-white font-arial dark:text-white bg-green-500 dark:bg-green-600 border border-transparent hover:border-green-300 dark:hover:border-green-700 transition duration-200 hover:text-white dark:hover:text-white focus:outline-none"
-                                >
-                                    Log in
-                                </Link>
-
-                                <Link
-                                    v-if="canRegister"
-                                    :href="route('register')"
-                                    class="rounded-md px-4 py-2 text-white font-arial dark:text-white bg-green-500 dark:bg-green-600 border border-transparent hover:border-green-300 dark:hover:border-green-700 transition duration-200 hover:text-white dark:hover:text-white focus:outline-none"
-                                >
-                                    Register
-                                </Link>
-                                <Link
-                                    :href="route('guest')"
-                                    class="rounded-md px-4 py-2 text-white font-arial dark:text-white bg-orange-500 dark:bg-orange-600 border border-transparent hover:border-orange-300 dark:hover:border-orange-700 transition duration-200 hover:text-white dark:hover:text-white focus:outline-none"
-                                >
-                                    Guest
-                                </Link>
-                            </template>
-                        </template>
+                        <Link
+                            :href="route('guest')"
+                            class="rounded-md px-4 py-2 text-white font-arial dark:text-white bg-orange-500 dark:bg-orange-600 border border-transparent hover:border-orange-300 dark:hover:border-orange-700 transition duration-200 hover:text-white dark:hover:text-white focus:outline-none"
+                        >
+                            Guest
+                        </Link>
                     </nav>
                 </header>
 
