@@ -42,7 +42,7 @@ function stop(){
                     <h1 class="md:text-4xl text-2xl font-extrabold leading-tight">
                         {{ 'မင်္ဂလာပါ ' + ($page.props.auth.user ? $page.props.auth.user.name : '') + '။' }}
                     </h1>
-                    <p class="text-lg mt-2 flex flex-row gap-2">
+                    <p class="text-lg my-4 flex flex-row gap-2">
                         <span>➢</span>
                         စိုက်ပျိုး‌ရေးဦးစီးဌာန၏ e-Extension ကဏ္ဍမှကြိုဆိုပါတယ်။ လူကြီးမင်းလေ့လာလိုသောအကြောင်းအရာများကို အောက်ပါကဏ္ဍများတွင်ဝင်ရောက်လေ့လာနိုင်ပါတယ်...
                     </p>
@@ -87,28 +87,28 @@ function stop(){
     </div>
     <div class="flex-grow">
         <div class="gap-4 grid p-5 grid-cols-2 md:p-0 md:grid md:grid-cols-4 md:gap-4 md:mx-auto md:w-7/12" v-if="form.chatMessages.length == 0">
-            <a href="https://www.doa.gov.mm" class="flex flex-col justify-center items-center gap-4 w-full pb-4 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စိုက်ပျိုးရေးကဏ္ဍစုံလင် DOA Website">
+            <a href="https://www.doa.gov.mm" class="flex flex-col justify-center items-center gap-4 w-full h-52 pb-4 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စိုက်ပျိုးရေးကဏ္ဍစုံလင် DOA Website">
                 <img class="w-full h-full object-cover object-center" src="/style_images/card1.png" alt="" title="စိုက်ပျိုးရေးကဏ္ဍစုံလင် DOA Website">
                 <h5 class="flex flex-col gap-1 w-full text-sm font-semibold text-green-900 dark:text-green-300 pb-1 text-center" title="စိုက်ပျိုးရေးကဏ္ဍစုံလင် DOA Website">
                     <span>စိုက်ပျိုးရေးကဏ္ဍစုံလင်</span>
                     <span>DOA Website</span>
                 </h5>
             </a>
-            <a href="https://www.doa.gov.mm/fes" class="flex flex-col items-center gap-4 w-full pb-4 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စိုက်ပျိုးနည်းပညာများ">
+            <a href="https://www.doa.gov.mm/fes" class="flex flex-col items-center gap-4 w-full h-52 pb-4 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စိုက်ပျိုးနည်းပညာများ">
                 <img class="w-full h-full object-cover object-center" src="/style_images/card2.png" alt="" title="စိုက်ပျိုးနည်းပညာများ">
                 <h5 class="flex flex-col gap-1 w-full text-sm font-semibold text-green-900 dark:text-green-300 pb-1 text-center" title="စိုက်ပျိုးနည်းပညာများ">
                     <span>စိုက်ပျိုးရေး</span>
                     <span>နည်းပညာများ</span>
                 </h5>
             </a>
-            <a href="https://www.doa.gov.mm/mis_market/index.php?route=market/weekly_crop_price_by_seller&filter_seller=4" class="flex flex-col items-center gap-4 w-full pb-4 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စိုက်ပျိုးရေးစျေးကွက် သတင်းအချက်အလက်များ">
+            <a href="https://www.doa.gov.mm/mis_market/index.php?route=market/weekly_crop_price_by_seller&filter_seller=4" class="flex flex-col items-center gap-4 w-full h-52 pb-4 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စိုက်ပျိုးရေးစျေးကွက် သတင်းအချက်အလက်များ">
                 <img class="w-full h-full object-cover object-center" src="/style_images/card3.png" alt="" title="စိုက်ပျိုးရေးစျေးကွက် သတင်းအချက်အလက်များ">
                 <h5 class="w-full text-sm font-semibold text-green-900 dark:text-green-300 pb-1 text-center flex flex-col gap-1" title="စိုက်ပျိုးရေးစျေးကွက် သတင်းအချက်အလက်များ">
                     <span>စိုက်ပျိုးရေးစျေးကွက်</span>
                     <span>သတင်းအချက်အလက်များ</span>
                 </h5>
             </a>
-            <a href="https://www.doa.gov.mm/elibrary_new" class="flex flex-col items-center gap-4 w-full pb-4 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စာအုပ်များဖတ်ရှုရန် e-library">
+            <a href="https://www.doa.gov.mm/elibrary_new" class="flex flex-col items-center gap-4 w-full h-52 pb-4 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စာအုပ်များဖတ်ရှုရန် e-library">
                 <img class="w-full h-full object-cover object-center" src="/style_images/card4.png" alt="" title="စာအုပ်များဖတ်ရှုရန် e-library">
                 <h5 class="w-full text-sm font-semibold text-green-900 dark:text-green-300 pb-1 text-center flex flex-col gap-1" title="စာအုပ်များဖတ်ရှုရန် e-library">
                     <span>စာအုပ်များဖတ်ရှုရန်</span>
@@ -118,7 +118,7 @@ function stop(){
         </div>
     </div>
 
-    <form @submit.prevent="submit(route().current())" class="flex flex-col items-center justify-center gap-3 md:w-7/12 md:mx-auto mx-5 md:p-0">
+    <form @submit.prevent="submit(route().current())" class="flex flex-col items-center justify-center gap-3 md:w-7/12 md:mx-auto mx-5 md:p-0 my-5">
         <div class="mb-1 w-full flex flex-col gap-2 justify-center md:mx-auto md:w-full mt-3" v-if="form.chatMessages.length == 0">
             <p class="text-lg dark:text-green-100 text-green-800 mt-2 flex flex-row gap-2">
                 <span>➢</span>

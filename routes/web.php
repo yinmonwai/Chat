@@ -19,6 +19,7 @@ Route::get('/', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 });
+Route::redirect('/', '/guest');
 
 Route::get('/guest', function(){
     $message = session('message');
