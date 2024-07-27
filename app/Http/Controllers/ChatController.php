@@ -42,19 +42,19 @@ class ChatController extends Controller
     public function chat(Request $request){
 
         $userInput = $request->message;
-        Log::info('User input: '. $userInput);
         $answers = Answer::with(['parent_category', 'child_category', 'sub_category'])
-                    ->where(function ($query) use ($userInput) {
-                        $query->whereHas('parent_category', function ($query) use ($userInput) {
-                            $query->whereRaw("MATCH(name) AGAINST(? IN NATURAL LANGUAGE MODE) > 0", [$userInput]);
-                        })
-                        ->orWhereHas('child_category', function ($query) use ($userInput) {
-                            $query->whereRaw("MATCH(name) AGAINST(? IN NATURAL LANGUAGE MODE) > 0", [$userInput]);
-                        })
-                        ->orWhereHas('sub_category', function ($query) use ($userInput) {
-                            $query->whereRaw("MATCH(name) AGAINST(? IN NATURAL LANGUAGE MODE) > 0", [$userInput]);
-                        });
-                    })->get();
+        ->where(function ($query) use ($userInput) {
+            $query->whereHas('parent_category', function ($query) use ($userInput) {
+                $query->whereRaw("MATCH(name) AGAINST(? IN NATURAL LANGUAGE MODE) > 0", [$userInput]);
+            })
+            ->orWhereHas('child_category', function ($query) use ($userInput) {
+                $query->whereRaw("MATCH(name) AGAINST(? IN NATURAL LANGUAGE MODE) > 0", [$userInput]);
+            })
+            ->orWhereHas('sub_category', function ($query) use ($userInput) {
+                $query->whereRaw("MATCH(name) AGAINST(? IN NATURAL LANGUAGE MODE) > 0", [$userInput]);
+            });
+        })->get();
+        Log::info('User input: '. $userInput);
         Log::info('Answers: '. $answers);
 
         // Calculate relevance score
