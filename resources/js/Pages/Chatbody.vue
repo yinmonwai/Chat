@@ -34,17 +34,20 @@ function stop(){
 </script>
 
 <template>
-    <div class="bg-transparent overflow-y-scroll max-w-4xl w-full mx-auto overscroll-none">
+   <div :class="['bg-transparent md:w-7/12 max-w-4xl w-full mx-auto overscroll-none', { 'overflow-y-scroll': form.chatMessages.length !== 0 }]">
         <div class="bg-transparent py-3" id="chat_body">
 
             <div class="flex flex-col gap-10 justify-center" v-if="form.chatMessages.length == 0">
-                <div class="dark:text-green-100 text-green-800 mt-6 mx-5 md:mx-auto">
+                <div class="dark:text-green-100 text-green-800 mt-6 mx-5 md:mx-0">
                     <h1 class="md:text-4xl text-2xl font-extrabold leading-tight">
-                        {{ 'မင်္ဂလာပါ ' + ($page.props.auth.user ? $page.props.auth.user.name : '') + '။' }}
+                        {{ 'မင်္ဂလာပါ ' + ($page.props.auth.user ? $page.props.auth.user.name : '') }}
                     </h1>
                     <p class="text-lg my-4 flex flex-row gap-2">
                         <span>➢</span>
-                        စိုက်ပျိုး‌ရေးဦးစီးဌာန၏ e-Extension ကဏ္ဍမှကြိုဆိုပါတယ်။ လူကြီးမင်းလေ့လာလိုသောအကြောင်းအရာများကို အောက်ပါကဏ္ဍများတွင်ဝင်ရောက်လေ့လာနိုင်ပါတယ်...
+                        <span class="flex flex-col">
+                            <span>စိုက်ပျိုး‌ရေးဦးစီးဌာနမှကြိုဆိုပါတယ်။</span>
+                            <span>လူကြီးမင်းလေ့လာလိုသောအကြောင်းအရာများကို အောက်ပါကဏ္ဍများတွင်ဝင်ရောက်လေ့လာနိုင်ပါတယ်...</span>
+                        </span>
                     </p>
                 </div>
                 <!-- <img src="/style_images/doa.png" class="w-10vw h-10vw rounded-full mt-2 mx-auto object-cover shadow-lg border-2 border-gray-300 dark:border-green-500 hidden md:block" alt="doa"> -->
