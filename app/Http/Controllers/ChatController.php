@@ -8,6 +8,7 @@ use App\Models\HistoryDate;
 use App\Models\HistoryTopic;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
@@ -42,44 +43,104 @@ class ChatController extends Controller
     public function chat(Request $request){
 
         $userInput = $request->message;
-        $answers = Answer::with(['parent_category', 'child_category', 'sub_category'])
-        ->where(function ($query) use ($userInput) {
-            $query->whereHas('parent_category', function ($query) use ($userInput) {
-                $query->whereRaw("MATCH(name) AGAINST(? IN NATURAL LANGUAGE MODE) > 0", [$userInput]);
-            })
-            ->orWhereHas('child_category', function ($query) use ($userInput) {
-                $query->whereRaw("MATCH(name) AGAINST(? IN NATURAL LANGUAGE MODE) > 0", [$userInput]);
-            })
-            ->orWhereHas('sub_category', function ($query) use ($userInput) {
-                $query->whereRaw("MATCH(name) AGAINST(? IN NATURAL LANGUAGE MODE) > 0", [$userInput]);
-            });
-        })->get();
-        Log::info('User input: '. $userInput);
-        Log::info('Answers: '. $answers);
+        $answer = null;
 
-        // Calculate relevance score
-        $answers = $answers->map(function($answer) use ($userInput) {
-            $relevanceScore = 0;
+        //123
+        $ooo_answer = Answer::with(['parent_category', 'child_category', 'sub_category'])
+                            ->where(function ($query) use ($userInput) {
+                                $query->WhereHas('parent_category', function ($query) use ($userInput) {
+                                    $query->whereRaw('? LIKE CONCAT("%", name, "%")', [$userInput]);
+                                })
+                                ->WhereHas('child_category', function ($query) use ($userInput) {
+                                    $query->whereRaw('? LIKE CONCAT("%", name, "%")', [$userInput]);
+                                })
+                                ->WhereHas('sub_category', function ($query) use ($userInput) {
+                                    $query->whereRaw('? LIKE CONCAT("%", name, "%")', [$userInput]);
+                                });
+                            })->first();
+        $answer = $ooo_answer;
 
-            if ($answer->parent_category) {
-                $relevanceScore += $this->calculateRelevance($answer->parent_category->name, $userInput);
-            }
-            if ($answer->child_category) {
-                $relevanceScore += $this->calculateRelevance($answer->child_category->name, $userInput);
-            }
-            if ($answer->sub_category) {
-                $relevanceScore += $this->calculateRelevance($answer->sub_category->name, $userInput);
-            }
+        //12
+        if ($answer == null) {
+            $oon_answer = Answer::with(['parent_category', 'child_category', 'sub_category'])
+                                    ->where(function ($query) use ($userInput) {
+                                        $query->WhereHas('parent_category', function ($query) use ($userInput) {
+                                            $query->whereRaw('? LIKE CONCAT("%", name, "%")', [$userInput]);
+                                        })
+                                        ->WhereHas('child_category', function ($query) use ($userInput) {
+                                            $query->whereRaw('? LIKE CONCAT("%", name, "%")', [$userInput]);
+                                        })
+                                        ->whereDoesntHave('sub_category');
+                                    })->first();
+            $answer = $oon_answer;
+        }
 
-            $answer->relevance_score = $relevanceScore;
-            return $answer;
-        });
+        //13
+        if ($answer == null) {
+            $ono_answer = Answer::with(['parent_category', 'child_category', 'sub_category'])
+                        ->where(function ($query) use ($userInput) {
+                            $query->WhereHas('parent_category', function ($query) use ($userInput) {
+                                $query->whereRaw('? LIKE CONCAT("%", name, "%")', [$userInput]);
+                            })
+                            ->whereDoesntHave('child_category')
+                            ->WhereHas('sub_category', function ($query) use ($userInput) {
+                                $query->whereRaw('? LIKE CONCAT("%", name, "%")', [$userInput]);
+                            });
+                        })->first();
+            $answer = $ono_answer;
+        }
 
-        // Sort by relevance score
-        $answers = $answers->sortByDesc('relevance_score');
+        //23
+        if ($answer == null) {
+            $noo_answer = Answer::with(['parent_category', 'child_category', 'sub_category'])
+                        ->where(function ($query) use ($userInput) {
+                            $query->whereDoesntHave('parent_category')
+                            ->WhereHas('child_category', function ($query) use ($userInput) {
+                                $query->whereRaw('? LIKE CONCAT("%", name, "%")', [$userInput]);
+                            })
+                            ->WhereHas('sub_category', function ($query) use ($userInput) {
+                                $query->whereRaw('? LIKE CONCAT("%", name, "%")', [$userInput]);
+                            });
+                        })->first();
+            $answer = $noo_answer;
+        }
 
-        // Get the first answer
-        $answer = $answers->first();
+        //1
+        if ($answer == null) {
+            $onn_answer = Answer::with(['parent_category', 'child_category', 'sub_category'])
+                    ->where(function ($query) use ($userInput) {
+                        $query->WhereHas('parent_category', function ($query) use ($userInput) {
+                            $query->whereRaw('? LIKE CONCAT("%", name, "%")', [$userInput]);
+                        })->whereDoesntHave('child_category')->whereDoesntHave('sub_category');
+                    })->first();
+            $answer = $onn_answer;
+        }
+
+        //2
+        if ($answer == null) {
+            $non_answer = Answer::with(['parent_category', 'child_category', 'sub_category'])
+                        ->where(function ($query) use ($userInput) {
+                            $query->whereDoesntHave('parent_category')
+                            ->WhereHas('child_category', function ($query) use ($userInput) {
+                                $query->whereRaw('? LIKE CONCAT("%", name, "%")', [$userInput]);
+                            })
+                            ->whereDoesntHave('sub_category');
+                        })->first();
+            $answer = $non_answer;
+        }
+
+        //3
+        if ($answer == null) {
+            $nno_answer = Answer::with(['parent_category', 'child_category', 'sub_category'])
+                        ->where(function ($query) use ($userInput) {
+                            $query->whereDoesntHave('parent_category')
+                            ->whereDoesntHave('child_category')
+                            ->WhereHas('sub_category', function ($query) use ($userInput) {
+                                $query->whereRaw('? LIKE CONCAT("%", name, "%")', [$userInput]);
+                            });
+                        })->first();
+            $answer = $nno_answer;
+        }
 
         if ($request->url == 'dashboard') {
             $user_id = auth()->user()->id;
