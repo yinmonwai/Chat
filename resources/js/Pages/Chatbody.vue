@@ -1,8 +1,11 @@
 <script setup>
 import TypeWriter from '@/Components/TypeWriter.vue';
-import { ref, watch } from 'vue';
+import { nextTick, ref, watch } from 'vue';
 
-defineProps({
+const props = defineProps({
+    dash_cards: {
+        type: Object,
+    },
     form: {
         type: Object,
     },
@@ -19,6 +22,20 @@ function submit(url){
 
 const buttonDisabled = ref(false);
 const stop_typewriter = ref(false);
+const chat_container = ref();
+
+function calculateScrollLevel() {
+    nextTick(() => {
+        const container = chat_container.value;
+         container.scrollTop = container.scrollHeight;
+    });
+}
+
+// watch(props.form.chatMessages, () => {
+//     nextTick(() => {
+//         calculateScrollLevel();
+//     });
+// });
 
 function handleTypewriterDone() {
     buttonDisabled.value = false;
@@ -34,7 +51,7 @@ function stop(){
 </script>
 
 <template>
-   <div :class="['bg-transparent md:w-7/12 max-w-4xl w-full mx-auto overscroll-none', { 'overflow-y-scroll': form.chatMessages.length !== 0 }]">
+    <div ref="chat_container" :class="['bg-transparent md:w-7/12 max-w-4xl w-full mx-auto overscroll-none', { 'overflow-y-scroll': form.chatMessages.length !== 0 }]">
         <div class="bg-transparent py-3" id="chat_body">
 
             <div class="flex flex-col gap-10 justify-center" v-if="form.chatMessages.length == 0">
@@ -82,7 +99,7 @@ function stop(){
                         <path d="M320 0c17.7 0 32 14.3 32 32V96H472c39.8 0 72 32.2 72 72V440c0 39.8-32.2 72-72 72H168c-39.8 0-72-32.2-72-72V168c0-39.8 32.2-72 72-72H288V32c0-17.7 14.3-32 32-32zM208 384c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H208zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H304zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H400zM264 256a40 40 0 1 0 -80 0 40 40 0 1 0 80 0zm152 40a40 40 0 1 0 0-80 40 40 0 1 0 0 80zM48 224H64V416H48c-26.5 0-48-21.5-48-48V272c0-26.5 21.5-48 48-48zm544 0c26.5 0 48 21.5 48 48v96c0 26.5-21.5 48-48 48H576V224h16z"/>
                     </svg>
                     <div class="dark:bg-green-600 bg-green-500 p-3 rounded-lg shadow-md shadow-gray-700">
-                        <TypeWriter :stop="stop_typewriter" :text="chat.serverMessage" :trigger="trigger_effect" @undone="handleTypewriterunDone"  @done="handleTypewriterDone"/>
+                        <TypeWriter :stop="stop_typewriter" :text="chat.serverMessage" :trigger="trigger_effect" @undone="handleTypewriterunDone"  @done="handleTypewriterDone" @scroll_ini="calculateScrollLevel"/>
                     </div>
                 </div>
             </div>
@@ -90,32 +107,25 @@ function stop(){
     </div>
     <div class="flex-grow">
         <div class="gap-4 grid p-5 grid-cols-2 md:p-0 md:grid md:grid-cols-4 md:gap-4 md:mx-auto md:w-7/12" v-if="form.chatMessages.length == 0">
-            <a href="https://www.doa.gov.mm" class="flex flex-col justify-center items-center gap-4 w-full h-52 pb-4 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စိုက်ပျိုးရေးကဏ္ဍစုံလင် DOA Website">
-                <img class="w-full h-full object-cover object-center" src="/style_images/card1.png" alt="" title="စိုက်ပျိုးရေးကဏ္ဍစုံလင် DOA Website">
-                <h5 class="flex flex-col gap-1 w-full text-sm font-semibold text-green-900 dark:text-green-300 pb-1 text-center" title="စိုက်ပျိုးရေးကဏ္ဍစုံလင် DOA Website">
-                    <span>စိုက်ပျိုးရေးကဏ္ဍစုံလင်</span>
-                    <span>DOA Website</span>
-                </h5>
-            </a>
-            <a href="https://www.doa.gov.mm/fes" class="flex flex-col items-center gap-4 w-full h-52 pb-4 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စိုက်ပျိုးနည်းပညာများ">
-                <img class="w-full h-full object-cover object-center" src="/style_images/card2.png" alt="" title="စိုက်ပျိုးနည်းပညာများ">
-                <h5 class="flex flex-col gap-1 w-full text-sm font-semibold text-green-900 dark:text-green-300 pb-1 text-center" title="စိုက်ပျိုးနည်းပညာများ">
-                    <span>စိုက်ပျိုးရေး</span>
-                    <span>နည်းပညာများ</span>
-                </h5>
-            </a>
-            <a href="https://www.doa.gov.mm/mis_market/index.php?route=market/weekly_crop_price_by_seller&filter_seller=4" class="flex flex-col items-center gap-4 w-full h-52 pb-4 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စိုက်ပျိုးရေးစျေးကွက် သတင်းအချက်အလက်များ">
-                <img class="w-full h-full object-cover object-center" src="/style_images/card3.png" alt="" title="စိုက်ပျိုးရေးစျေးကွက် သတင်းအချက်အလက်များ">
-                <h5 class="w-full text-sm font-semibold text-green-900 dark:text-green-300 pb-1 text-center flex flex-col gap-1" title="စိုက်ပျိုးရေးစျေးကွက် သတင်းအချက်အလက်များ">
-                    <span>စိုက်ပျိုးရေးစျေးကွက်</span>
-                    <span>သတင်းအချက်အလက်များ</span>
-                </h5>
-            </a>
-            <a href="https://www.doa.gov.mm/elibrary_new" class="flex flex-col items-center gap-4 w-full h-52 pb-4 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700" target="_blank" title="စာအုပ်များဖတ်ရှုရန် e-library">
-                <img class="w-full h-full object-cover object-center" src="/style_images/card4.png" alt="" title="စာအုပ်များဖတ်ရှုရန် e-library">
-                <h5 class="w-full text-sm font-semibold text-green-900 dark:text-green-300 pb-1 text-center flex flex-col gap-1" title="စာအုပ်များဖတ်ရှုရန် e-library">
-                    <span>စာအုပ်များဖတ်ရှုရန်</span>
-                    <span>e-library</span>
+            <a
+                v-for="card in dash_cards"
+                :key="card.id"
+                :href="card.card_link"
+                class="flex flex-col items-center gap-4 w-full h-52 pb-4 bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out hover:-translate-y-1 dark:bg-gray-800 dark:border-gray-700"
+                target="_blank"
+                :title="card.card_label"
+            >
+                <img
+                    class="w-full h-full object-cover object-center"
+                    :src="card.image_path"
+                    :alt="card.card_label"
+                    :title="card.card_label"
+                >
+                <h5
+                    class="flex flex-col gap-1 w-full text-sm font-semibold text-green-900 dark:text-green-300 pb-1 text-center"
+                    :title="card.card_label"
+                >
+                    {{ card.card_label }}
                 </h5>
             </a>
         </div>

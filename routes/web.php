@@ -4,9 +4,11 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AnswerController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ChildCategoryController;
+use App\Http\Controllers\DashCardController;
 use App\Http\Controllers\ParentCategoryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SubCategoryController;
+use App\Models\DashCard;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -24,10 +26,12 @@ Route::redirect('/', '/guest');
 Route::get('/guest', function(){
     $message = session('message');
     $answer = session('answer');
+    $dash_cards = DashCard::get();
     session()->forget(['message', 'answer']);
     return Inertia::render('Dashboard', [
         'message' => $message,
         'answer' => $answer,
+        'dash_cards' => $dash_cards,
         'canLogin' => Route::has('login'),
         'canRegister' => Route::has('register'),
     ]);
@@ -59,6 +63,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('child_category', ChildCategoryController::class);
     Route::resource('sub_category', SubCategoryController::class);
     Route::resource('answer', AnswerController::class);
+    Route::resource('dash_card', DashCardController::class);
 });
 
 

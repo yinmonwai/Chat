@@ -10,6 +10,9 @@ import ThemeSwitcher from '@/Components/ThemeSwitcher.vue';
 const trigger_effect = ref(true);
 
 defineProps({
+    dash_cards: {
+        type: Object,
+    },
     history_date : {
         type: Object,
     },
@@ -79,6 +82,7 @@ function switch_chat(id){
                 :form = form
                 @submit_chat = "submit"
                 :trigger_effect = trigger_effect
+                :dash_cards = dash_cards
             />
         </AuthenticatedLayout>
     </template>
@@ -151,6 +155,7 @@ function switch_chat(id){
                 :form = form
                 @submit_chat = "submit"
                 :trigger_effect = trigger_effect
+                :dash_cards = dash_cards
             />
         </div>
     </template>

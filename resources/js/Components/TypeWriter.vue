@@ -20,7 +20,7 @@ const props = defineProps({
     }
 });
 const displayedText = ref('');
-const emit = defineEmits(['done', 'undone']);
+const emit = defineEmits(['done', 'undone', 'scroll_ini']);
 let interval = null;
 
 function typeWriterEffect() {
@@ -40,11 +40,13 @@ function typeWriterEffect() {
             }
             displayedText.value += currentChar;
             index++;
+            emit('scroll_ini');
         } else {
             clearInterval(interval);
             emit('done');
         }
     }, props.speed);
+
 };
 
 onMounted(() => {
@@ -56,6 +58,7 @@ onMounted(() => {
         emit('done');
     }
 });
+
 watch(() => props.stop, (v) => {
     console.log(props.stop, 'this');
     if (v == true) {

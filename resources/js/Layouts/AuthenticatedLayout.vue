@@ -108,6 +108,12 @@ function delete_topic(){
                                 : 'inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-sans rounded-md text-white dark:text-gray-100 bg-blue-500 dark:bg-blue-600 hover:text-gray-100 dark:hover:text-gray-200 focus:outline-none transition ease-in-out duration-150'">
                                     Answer
                             </Link>
+                            <Link :href="route('dash_card.index')"
+                                :class="route().current('dash_card.index')
+                                ? 'inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-sans rounded-md text-white dark:text-white bg-green-600 dark:bg-green-700 hover:text-gray-100 dark:hover:text-gray-200 focus:outline-none transition ease-in-out duration-150'
+                                : 'inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-sans rounded-md text-white dark:text-gray-100 bg-blue-500 dark:bg-blue-600 hover:text-gray-100 dark:hover:text-gray-200 focus:outline-none transition ease-in-out duration-150'">
+                                    Card Management
+                            </Link>
                         </template>
                         <ThemeSwitcher />
                         <div class="relative">
