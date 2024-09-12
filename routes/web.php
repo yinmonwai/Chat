@@ -23,7 +23,7 @@ Route::get('/', function () {
 });
 Route::redirect('/', '/guest');
 
-Route::get('/guest', function(){
+Route::get('/guest', function () {
     $message = session('message');
     $answer = session('answer');
     $dash_cards = DashCard::get();
@@ -47,8 +47,8 @@ Route::middleware('auth')->group(function () {
 
     //files
     Route::get('/file/{path}', function ($path) {
-        if (Storage::path('upload/'.$path)) {
-            return response()->file(Storage::path('upload/'.$path));
+        if (Storage::path('upload/' . $path)) {
+            return response()->file(Storage::path('upload/' . $path));
         } else {
             abort(404, 'File Not Found');
         }
@@ -58,13 +58,16 @@ Route::middleware('auth')->group(function () {
     Route::delete('/delete', [ChatController::class, 'delete_topic'])->name('del_topic');
     Route::patch('/update', [ChatController::class, 'update_topic'])->name('update_topic');
 
+
+
+
     //admin
-    Route::resource('parent_category', ParentCategoryController::class);
-    Route::resource('child_category', ChildCategoryController::class);
-    Route::resource('sub_category', SubCategoryController::class);
+    Route::resource('parent_category', ParentCategoryController::class); //1 
+    Route::resource('child_category', ChildCategoryController::class); //2
+    Route::resource('sub_category', SubCategoryController::class); //3
     Route::resource('answer', AnswerController::class);
     Route::resource('dash_card', DashCardController::class);
 });
 
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

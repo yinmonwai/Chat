@@ -20,12 +20,13 @@ class ChatController extends Controller
     // Helper function to calculate relevance
     protected function calculateRelevance($categoryName, $userInput)
     {
-         /* similar text method */
+        /* similar text method */
         similar_text($categoryName, $userInput, $percent);
         return $percent;
     }
 
-    public function index(Request $request){
+    public function index(Request $request)
+    {
         $history_topic = HistoryTopic::where('id', $request->topic_id)->where('user_id', auth()->user()->id)->first();
         $history_topic ? $history_chat = HistoryChat::where('history_topic_id', $history_topic->id)->get() : $history_chat = null;
         $dash_cards = DashCard::get();
@@ -34,7 +35,7 @@ class ChatController extends Controller
         $topic_id = session('topic_id');
         session()->forget(['message', 'answer', 'topic_id']);
         return Inertia::render('Dashboard', [
-            'history_date' => HistoryDate::with(['topics' => fn ($query) => $query->orderByDesc('id')])->orderByDesc('date')->get(),
+            'history_date' => HistoryDate::with(['topics' => fn($query) => $query->orderByDesc('id')])->orderByDesc('date')->get(),
             'topic_id' => $topic_id,
             'history_chat' => $history_chat,
             'message' => $message,
@@ -43,107 +44,110 @@ class ChatController extends Controller
         ]);
     }
 
-    public function chat(Request $request){
+    public function chat(Request $request)
+    {
 
         $userInput = $request->message;
         $answer = null;
 
         //123
         $ooo_answer = Answer::with(['parent_category', 'child_category', 'sub_category'])
-                        ->where(function ($query) use ($userInput) {
-                            $query->whereHas('parent_category', function ($query) use ($userInput) {
-                                $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
-                            })
-                            ->whereHas('child_category', function ($query) use ($userInput) {
-                                $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
-                            })
-                            ->whereHas('sub_category', function ($query) use ($userInput) {
-                                $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
-                            });
-                        })->first();
+            ->where(function ($query) use ($userInput) {
+                $query->whereHas('parent_category', function ($query) use ($userInput) {
+                    $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
+                })
+                    ->whereHas('child_category', function ($query) use ($userInput) {
+                        $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
+                    })
+                    ->whereHas('sub_category', function ($query) use ($userInput) {
+                        $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
+                    });
+            })->first();
         $answer = $ooo_answer;
 
         //12
         if ($answer == null) {
             $oon_answer = Answer::with(['parent_category', 'child_category', 'sub_category'])
-                                    ->where(function ($query) use ($userInput) {
-                                        $query->WhereHas('parent_category', function ($query) use ($userInput) {
-                                            $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
-                                        })
-                                        ->WhereHas('child_category', function ($query) use ($userInput) {
-                                            $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
-                                        })
-                                        ->whereDoesntHave('sub_category');
-                                    })->first();
+                ->where(function ($query) use ($userInput) {
+                    $query->WhereHas('parent_category', function ($query) use ($userInput) {
+                        $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
+                    })
+                        ->WhereHas('child_category', function ($query) use ($userInput) {
+                            $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
+                        })
+                        ->whereDoesntHave('sub_category');
+                })->first();
             $answer = $oon_answer;
         }
 
         //13
         if ($answer == null) {
             $ono_answer = Answer::with(['parent_category', 'child_category', 'sub_category'])
-                        ->where(function ($query) use ($userInput) {
-                            $query->WhereHas('parent_category', function ($query) use ($userInput) {
-                                $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
-                            })
-                            ->whereDoesntHave('child_category')
-                            ->WhereHas('sub_category', function ($query) use ($userInput) {
-                                $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
-                            });
-                        })->first();
+                ->where(function ($query) use ($userInput) {
+                    $query->WhereHas('parent_category', function ($query) use ($userInput) {
+                        $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
+                    })
+                        ->whereDoesntHave('child_category')
+                        ->WhereHas('sub_category', function ($query) use ($userInput) {
+                            $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
+                        });
+                })->first();
             $answer = $ono_answer;
         }
 
         //23
         if ($answer == null) {
             $noo_answer = Answer::with(['parent_category', 'child_category', 'sub_category'])
-                        ->where(function ($query) use ($userInput) {
-                            $query->whereDoesntHave('parent_category')
-                            ->WhereHas('child_category', function ($query) use ($userInput) {
-                                $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
-                            })
-                            ->WhereHas('sub_category', function ($query) use ($userInput) {
-                                $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
-                            });
-                        })->first();
+                ->where(function ($query) use ($userInput) {
+                    $query->whereDoesntHave('parent_category')
+                        ->WhereHas('child_category', function ($query) use ($userInput) {
+                            $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
+                        })
+                        ->WhereHas('sub_category', function ($query) use ($userInput) {
+                            $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
+                        });
+                })->first();
             $answer = $noo_answer;
         }
 
         //1
         if ($answer == null) {
             $onn_answer = Answer::with(['parent_category', 'child_category', 'sub_category'])
-                    ->where(function ($query) use ($userInput) {
-                        $query->WhereHas('parent_category', function ($query) use ($userInput) {
-                            $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
-                        })->whereDoesntHave('child_category')->whereDoesntHave('sub_category');
-                    })->first();
+                ->where(function ($query) use ($userInput) {
+                    $query->WhereHas('parent_category', function ($query) use ($userInput) {
+                        $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
+                    })->whereDoesntHave('child_category')->whereDoesntHave('sub_category');
+                })->first();
             $answer = $onn_answer;
         }
 
         //2
         if ($answer == null) {
             $non_answer = Answer::with(['parent_category', 'child_category', 'sub_category'])
-                        ->where(function ($query) use ($userInput) {
-                            $query->whereDoesntHave('parent_category')
-                            ->WhereHas('child_category', function ($query) use ($userInput) {
-                                $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
-                            })
-                            ->whereDoesntHave('sub_category');
-                        })->first();
+                ->where(function ($query) use ($userInput) {
+                    $query->whereDoesntHave('parent_category')
+                        ->WhereHas('child_category', function ($query) use ($userInput) {
+                            $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
+                        })
+                        ->whereDoesntHave('sub_category');
+                })->first();
             $answer = $non_answer;
         }
 
         //3
         if ($answer == null) {
             $nno_answer = Answer::with(['parent_category', 'child_category', 'sub_category'])
-                        ->where(function ($query) use ($userInput) {
-                            $query->whereDoesntHave('parent_category')
-                            ->whereDoesntHave('child_category')
-                            ->WhereHas('sub_category', function ($query) use ($userInput) {
-                                $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
-                            });
-                        })->first();
+                ->where(function ($query) use ($userInput) {
+                    $query->whereDoesntHave('parent_category')
+                        ->whereDoesntHave('child_category')
+                        ->WhereHas('sub_category', function ($query) use ($userInput) {
+                            $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
+                        });
+                })->first();
             $answer = $nno_answer;
         }
+
+
 
         if ($request->url == 'dashboard') {
             $user_id = auth()->user()->id;
@@ -151,12 +155,12 @@ class ChatController extends Controller
 
             $history_date = HistoryDate::where('user_id', $user_id)->whereDate('date', Carbon::today())->first();
 
-            if(!$history_date){
+            if (!$history_date) {
                 $history_date = HistoryDate::create([
                     'date' => Carbon::today(),
                     'user_id' => $user_id,
                 ]);
-            } else if($chat_messages) {
+            } else if ($chat_messages) {
                 $history_topic = HistoryTopic::where('id', $chat_messages[0]['topicID'])->first();
             }
 
@@ -187,7 +191,8 @@ class ChatController extends Controller
         }
     }
 
-    public function delete_topic(Request $request){
+    public function delete_topic(Request $request)
+    {
         $history_topic = HistoryTopic::where('id', $request->topic_id)->first();
         $history_topic_count = HistoryTopic::where('history_date_id', $history_topic->history_date_id)->count();
         if ($history_topic_count == 1) {
@@ -198,7 +203,8 @@ class ChatController extends Controller
         return to_route('dashboard');
     }
 
-    public function update_topic(Request $request){
+    public function update_topic(Request $request)
+    {
         HistoryTopic::where('id', $request->topic_id)->update([
             'topics' => $request->topic_name,
         ]);
