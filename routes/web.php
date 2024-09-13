@@ -5,6 +5,7 @@ use App\Http\Controllers\AnswerController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ChildCategoryController;
 use App\Http\Controllers\DashCardController;
+use App\Http\Controllers\OptionController;
 use App\Http\Controllers\ParentCategoryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SubCategoryController;
@@ -67,6 +68,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('sub_category', SubCategoryController::class); //3
     Route::resource('answer', AnswerController::class);
     Route::resource('dash_card', DashCardController::class);
+
+    Route::resource('option', OptionController::class);
 });
 
 

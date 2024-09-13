@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Answer;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -13,9 +14,11 @@ return new class extends Migration
     {
         Schema::create('options', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('option_answer');
-            $table->foreignId('answer_id');
+            $table->longText('name');
+            $table->longText('option_answer');
+
+            $table->foreignIdFor(Answer::class)->nullable()->constrained()->cascadeOnDelete();
+
 
             $table->timestamps();
         });

@@ -10,15 +10,24 @@ class Answer extends Model
     use HasFactory;
     protected $guarded = [];
 
-    public function parent_category(){
+    public function parent_category()
+    {
         return $this->belongsTo(ParentCategory::class);
     }
 
-    public function child_category(){
+    public function child_category()
+    {
         return $this->belongsTo(ChildCategory::class);
     }
 
-    public function sub_category(){
+    public function sub_category()
+    {
+
         return $this->belongsTo(SubCategory::class);
+    }
+
+    public function options()
+    {
+        return $this->hasMany(Option::class);
     }
 }

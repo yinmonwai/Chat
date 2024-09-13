@@ -142,7 +142,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 </script>
 <template>
     <div id="answer_modal" tabindex="-1" aria-hidden="true" class="flex bg-black bg-opacity-50 overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full inset-0 h-full">
-        <div class="relative p-4 w-full max-w-lg max-h-full">
+        <div class="relative p-4 w-full  max-h-full">
             <div class="relative bg-white rounded-lg shadow dark:bg-gray-800">
                 <div class="flex items-center justify-between p-4 md:p-4 border-b rounded-t dark:border-gray-900 bg-green-700 dark:bg-green-600">
                     <h3 class="text-lg font-semibold text-white dark:text-gray-200">
@@ -156,48 +156,23 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
                     </button>
                 </div>
                 <form class="p-4 md:p-5" @submit.prevent="submit(state, answer ? answer.id : null)">
-                    <div class="grid gap-4 mb-4 grid-cols-2">
-                        <div class="col-span-2">
-                            <div class="flex items-center gap-1">
-                                <InputLabel for="Title" value="Title" />
-                                <ValidateTransition>
-                                    <InputError :message="form.errors.keyword" />
-                                </ValidateTransition>
-                            </div>
-                            <TextInput
-                                type="text"
-                                id="keyword"
-                                v-model="form.keyword"
-                                class="mt-1 block w-full"
-                                placeholder="Type keyword"
-                                @input="form.clearErrors('keyword')"
-                                required
-                            />
-                            <div class="flex items-center gap-1 my-2">
-                                <InputLabel for="name" value="Name" />
-                                <ValidateTransition>
-                                    <InputError :message="form.errors.name" />
-                                </ValidateTransition>
-                            </div>
-                            <textarea
-                                v-model="form.name"
-                                id="tinymce"
-                                cols="30"
-                                rows="10"
-                                class="mt-1 block w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm">
-                            </textarea>
-                            <div class="flex items-center gap-1 my-2">
+                    <div class="mb-4 ">
+                        <div class="flex  justify-around">
+                                <div class=" w-3/12 ">
+                                    <div class="flex items-center gap-1 my-2">
                                 <InputLabel for="parent_category" value="First Keyword" />
                                 <ValidateTransition>
                                     <InputError :message="form.errors.parent_category_id" />
                                 </ValidateTransition>
                             </div>
-                            <SelectInput
+                            
+                             <SelectInput
                                 id="parent_catgory_id"
                                 :value="parent_categories"
                                 nameProp="name"
                                 v-model="form.parent_category_id"
                                 title="Select an option..."
+                                
                             />
                             <div class="flex items-center gap-1 my-2">
                                 <InputLabel for="child_category" value="Second Keyword" />
@@ -225,6 +200,43 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
                                 v-model="form.sub_category_id"
                                 title="Select an option..."
                             />
+                            
+                         
+                                </div>
+
+                            <div class=" w-1/2 ">
+                                   <div class="flex items-center gap-1">
+                                <InputLabel for="Title" value="Title" />
+                                <ValidateTransition>
+                                    <InputError :message="form.errors.keyword" />
+                                </ValidateTransition>
+                            </div>
+                                <TextInput
+                                type="text"
+                                id="keyword"
+                                v-model="form.keyword"
+                                class="mt-1 block w-full"
+                                placeholder="Type keyword"
+                                @input="form.clearErrors('keyword')"
+                                required
+                            />
+                            <div class="flex items-center gap-1 my-2">
+                                <InputLabel for="name" value="Name" />
+                                <ValidateTransition>
+                                    <InputError :message="form.errors.name" />
+                                </ValidateTransition>
+                            </div>
+                            <textarea
+                                v-model="form.name"
+                                id="tinymce"
+                                cols="30"
+                                rows="10"
+                                class="mt-1 block w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm">
+                            </textarea>
+
+                            </div>
+                        
+                           
                         </div>
                     </div>
                     <button :disabled="form.processing" type="submit" class="text-white inline-flex items-center bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
