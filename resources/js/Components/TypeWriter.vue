@@ -41,9 +41,11 @@ function typeWriterEffect() {
             displayedText.value += currentChar;
             index++;
             emit('scroll_ini');
+            emit('disable_input');
         } else {
             clearInterval(interval);
             emit('done');
+            emit('enable_input');
         }
     }, props.speed);
 

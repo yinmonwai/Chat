@@ -24,9 +24,9 @@ function toggleDropdown() {
 }
 
 function selectOption(option) {
-    model.value = option.id;
+    model.value = !option ? option : option.id;
     showDropdown.value = false;
-    emit('update:modelValue', option.id);  // Emit the selected value to the parent component
+    emit('update:modelValue', model.value);  // Emit the selected value to the parent component
 }
 
 // Watch for changes in the modelValue prop to keep the local model in sync
@@ -65,6 +65,12 @@ document.addEventListener('click', handleClickOutside);
                 class="w-full px-4 py-2 border-b border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
             <div class="max-h-60 overflow-auto">
+                <div
+                    @click="selectOption(null)"
+                    class="px-4 py-2 cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-700"
+                >
+                    Select your option...
+                </div>
                 <div
                     v-for="option in filteredOptions"
                     :key="option.id"
