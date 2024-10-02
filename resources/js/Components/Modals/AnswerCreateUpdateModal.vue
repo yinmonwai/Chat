@@ -142,7 +142,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 </script>
 <template>
     <div id="answer_modal" tabindex="-1" aria-hidden="true" class="flex bg-black bg-opacity-50 overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full inset-0 h-full">
-        <div class="relative p-4 w-full max-w-lg max-h-full">
+        <div class="relative p-4 w-2/3 max-h-full">
             <div class="relative bg-white rounded-lg shadow dark:bg-gray-800">
                 <div class="flex items-center justify-between p-4 md:p-4 border-b rounded-t dark:border-gray-900 bg-green-700 dark:bg-green-600">
                     <h3 class="text-lg font-semibold text-white dark:text-gray-200">
@@ -157,24 +157,80 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
                 </div>
                 <form class="p-4 md:p-5" @submit.prevent="submit(state, answer ? answer.id : null)">
                     <div class="grid gap-4 mb-4 grid-cols-2">
-                        <div class="col-span-2">
-                            <div class="flex items-center gap-1">
-                                <InputLabel for="Title" value="Title" />
-                                <ValidateTransition>
-                                    <InputError :message="form.errors.keyword" />
-                                </ValidateTransition>
+                        <!-- Left Column: Title, First, Second, and Third Keywords -->
+                        <div class="space-y-4">
+                            <!-- Title -->
+                            <div>
+                                <div class="flex items-center gap-1">
+                                    <InputLabel for="Title" value="Title" />
+                                    <ValidateTransition>
+                                        <InputError :message="form.errors.keyword" />
+                                    </ValidateTransition>
+                                </div>
+                                <TextInput
+                                    type="text"
+                                    id="keyword"
+                                    v-model="form.keyword"
+                                    class="mt-1 block w-full"
+                                    placeholder="Type keyword"
+                                    @input="form.clearErrors('keyword')"
+                                    required
+                                />
                             </div>
-                            <TextInput
-                                type="text"
-                                id="keyword"
-                                v-model="form.keyword"
-                                class="mt-1 block w-full"
-                                placeholder="Type keyword"
-                                @input="form.clearErrors('keyword')"
-                                required
-                            />
-                            <div class="flex items-center gap-1 my-2">
-                                <InputLabel for="name" value="Name" />
+                            <!-- First Keyword -->
+                            <div>
+                                <div class="flex items-center gap-1 my-2">
+                                    <InputLabel for="parent_category" value="First Keyword" />
+                                    <ValidateTransition>
+                                        <InputError :message="form.errors.parent_category_id" />
+                                    </ValidateTransition>
+                                </div>
+                                <SelectInput
+                                    id="parent_catgory_id"
+                                    :value="parent_categories"
+                                    nameProp="name"
+                                    v-model="form.parent_category_id"
+                                    title="Select an option..."
+                                />
+                            </div>
+                            <!-- Second Keyword -->
+                            <div>
+                                <div class="flex items-center gap-1 my-2">
+                                    <InputLabel for="child_category" value="Second Keyword" />
+                                    <ValidateTransition>
+                                        <InputError :message="form.errors.child_category_id" />
+                                    </ValidateTransition>
+                                </div>
+                                <SelectInput
+                                    id="child_catgory_id"
+                                    :value="child_categories"
+                                    nameProp="name"
+                                    v-model="form.child_category_id"
+                                    title="Select an option..."
+                                />
+                            </div>
+                            <!-- Third Keyword -->
+                            <div>
+                                <div class="flex items-center gap-1 my-2">
+                                    <InputLabel for="sub_category" value="Third Keyword" />
+                                    <ValidateTransition>
+                                        <InputError :message="form.errors.sub_category_id" />
+                                    </ValidateTransition>
+                                </div>
+                                <SelectInput
+                                    id="sub_catgory_id"
+                                    :value="sub_categories"
+                                    nameProp="name"
+                                    v-model="form.sub_category_id"
+                                    title="Select an option..."
+                                />
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Answer -->
+                        <div>
+                            <div class="flex items-center gap-1">
+                                <InputLabel for="name" value="Answer" />
                                 <ValidateTransition>
                                     <InputError :message="form.errors.name" />
                                 </ValidateTransition>
@@ -186,47 +242,10 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
                                 rows="10"
                                 class="mt-1 block w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm">
                             </textarea>
-                            <div class="flex items-center gap-1 my-2">
-                                <InputLabel for="parent_category" value="First Keyword" />
-                                <ValidateTransition>
-                                    <InputError :message="form.errors.parent_category_id" />
-                                </ValidateTransition>
-                            </div>
-                            <SelectInput
-                                id="parent_catgory_id"
-                                :value="parent_categories"
-                                nameProp="name"
-                                v-model="form.parent_category_id"
-                                title="Select an option..."
-                            />
-                            <div class="flex items-center gap-1 my-2">
-                                <InputLabel for="child_category" value="Second Keyword" />
-                                <ValidateTransition>
-                                    <InputError :message="form.errors.child_category_id" />
-                                </ValidateTransition>
-                            </div>
-                            <SelectInput
-                                id="child_catgory_id"
-                                :value="child_categories"
-                                nameProp="name"
-                                v-model="form.child_category_id"
-                                title="Select an option..."
-                            />
-                            <div class="flex items-center gap-1 my-2">
-                                <InputLabel for="sub_category" value="Third Keyword" />
-                                <ValidateTransition>
-                                    <InputError :message="form.errors.sub_category_id" />
-                                </ValidateTransition>
-                            </div>
-                            <SelectInput
-                                id="sub_catgory_id"
-                                :value="sub_categories"
-                                nameProp="name"
-                                v-model="form.sub_category_id"
-                                title="Select an option..."
-                            />
                         </div>
                     </div>
+
+                    <!-- Submit Button -->
                     <button :disabled="form.processing" type="submit" class="text-white inline-flex items-center bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
                         <svg class="me-1 -ms-1 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"></path></svg>
                         {{ state == 'create' ? 'Add' : 'Update' }}
