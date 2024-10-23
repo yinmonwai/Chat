@@ -16,10 +16,7 @@ return new class extends Migration
             $table->id();
             $table->longText('name');
             $table->longText('option_answer');
-
-            $table->foreignIdFor(Answer::class)->nullable()->constrained()->cascadeOnDelete();
-
-
+            $table->foreignIdFor(Answer::class)->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
     }

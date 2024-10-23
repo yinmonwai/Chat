@@ -31,11 +31,10 @@ function calculateScrollLevel() {
     });
 }
 
-// watch(props.form.chatMessages, () => {
-//     nextTick(() => {
-//         calculateScrollLevel();
-//     });
-// });
+function optionSend(option){
+    props.form.option = option;
+    submit(route().current());
+}
 
 function handleTypewriterDone() {
     buttonDisabled.value = false;
@@ -70,23 +69,6 @@ function stop(){
                 <!-- <img src="/style_images/doa.png" class="w-10vw h-10vw rounded-full mt-2 mx-auto object-cover shadow-lg border-2 border-gray-300 dark:border-green-500 hidden md:block" alt="doa"> -->
             </div>
 
-            <!-- <div v-if="form.chatMessages.length == 0" class="md:mx-12">
-                <div class="flex flex-row gap-1 mx-5">
-                    <div class="flex-col w-1/12">
-                        <img src="/style_images/doa.png" class="w-6vw h-6vw rounded-full mt-3 md:mt-3 mx-auto object-cover shadow-lg border-2 border-gray-300 dark:border-green-500" alt="doa">
-                    </div>
-                    <div class="w-3/4 md:text-4xl text-2xl font-extrabold p-3 leading-tight dark:text-white">
-                        {{ 'မင်္ဂလာပါ ' + ($page.props.auth.user ? $page.props.auth.user.name : '') + '။' }}
-                    </div>
-                </div>
-                <div class="dark:text-green-100 text-green-800 md:mt-4 px-5 md:p-0">
-                    <p class="text-lg mt-2 flex flex-row gap-2">
-                        <span>➢</span>
-                        စိုက်ပျိုး‌ရေးဦးစီးဌာန၏ e-Extension ကဏ္ဍမှကြိုဆိုပါတယ်။ လူကြီးမင်းလေ့လာလိုသောအကြောင်းအရာများကို အောက်ပါကဏ္ဍများတွင်ဝင်ရောက်လေ့လာနိုင်ပါတယ်...
-                    </p>
-                </div>
-            </div> -->
-
             <div v-for="(chat, index) in form.chatMessages" :key="index" class="px-7">
                 <div v-if="chat.userMessage" class="flex items-center justify-end mb-4 gap-3">
                     <div class="bg-blue-500 dark:bg-blue-600 p-3 rounded-lg shadow-md shadow-gray-700 text-white">
@@ -99,7 +81,18 @@ function stop(){
                         <path d="M320 0c17.7 0 32 14.3 32 32V96H472c39.8 0 72 32.2 72 72V440c0 39.8-32.2 72-72 72H168c-39.8 0-72-32.2-72-72V168c0-39.8 32.2-72 72-72H288V32c0-17.7 14.3-32 32-32zM208 384c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H208zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H304zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H400zM264 256a40 40 0 1 0 -80 0 40 40 0 1 0 80 0zm152 40a40 40 0 1 0 0-80 40 40 0 1 0 0 80zM48 224H64V416H48c-26.5 0-48-21.5-48-48V272c0-26.5 21.5-48 48-48zm544 0c26.5 0 48 21.5 48 48v96c0 26.5-21.5 48-48 48H576V224h16z"/>
                     </svg>
                     <div class="dark:bg-green-600 bg-green-500 p-3 rounded-lg shadow-md shadow-gray-700">
-                        <TypeWriter :stop="stop_typewriter" :text="chat.serverMessage" :trigger="trigger_effect" @undone="handleTypewriterunDone"  @done="handleTypewriterDone" @scroll_ini="calculateScrollLevel" @disable_input="disableInput = true" @enable_input="disableInput = false"/>
+                        <TypeWriter
+                            :stop="stop_typewriter"
+                            :text="chat.serverMessage"
+                            :options="chat.messageOptions"
+                            :trigger="trigger_effect"
+                            @undone="handleTypewriterunDone"
+                            @done="handleTypewriterDone"
+                            @scroll_ini="calculateScrollLevel"
+                            @option_send="optionSend"
+                            @disable_input="disableInput = true"
+                            @enable_input="disableInput = false"
+                        />
                     </div>
                 </div>
             </div>

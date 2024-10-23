@@ -63,7 +63,7 @@ Route::middleware('auth')->group(function () {
 
 
     //admin
-    Route::resource('parent_category', ParentCategoryController::class); //1 
+    Route::resource('parent_category', ParentCategoryController::class); //1
     Route::resource('child_category', ChildCategoryController::class); //2
     Route::resource('sub_category', SubCategoryController::class); //3
     Route::resource('answer', AnswerController::class);

@@ -1,17 +1,14 @@
 <script setup>
-import Pagination from '@/Components/Pagination.vue';
-import ConfirmModal from '@/Components/ConfirmModal.vue';
-import AnswerCreateUpdateModal from '@/Components/Modals/AnswerCreateUpdateModal.vue';
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import ModalTransition from '@/Transitions/ModalTransition.vue';
-import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
-import { ref, watch ,defineEmits } from 'vue';
-import { debounce } from '@/Composables/debounce';
-import BounceTransition from '@/Transitions/BounceTransition.vue';
-import OptionAddModalVue from '@/Components/OptionAddModal.vue';
-
-
-
+    import Pagination from '@/Components/Pagination.vue';
+    import ConfirmModal from '@/Components/ConfirmModal.vue';
+    import AnswerCreateUpdateModal from '@/Components/Modals/AnswerCreateUpdateModal.vue';
+    import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+    import ModalTransition from '@/Transitions/ModalTransition.vue';
+    import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
+    import { ref, watch } from 'vue';
+    import { debounce } from '@/Composables/debounce';
+    import BounceTransition from '@/Transitions/BounceTransition.vue';
+    import OptionAddModalVue from '@/Components/OptionAddModal.vue';
 
     const props = defineProps({
         answers: Object,
@@ -21,7 +18,6 @@ import OptionAddModalVue from '@/Components/OptionAddModal.vue';
         sub_categories: Object,
         options : Array,
     })
-
 
     const modal_open = ref(false);
     const currentSelectedAnswer = ref(null);
@@ -34,7 +30,6 @@ import OptionAddModalVue from '@/Components/OptionAddModal.vue';
     const checked = ref([]);
     const check_del = ref(false);
     const all_check_val = ref(false);
-    
 
     //edit and create
     function modal_close(){
@@ -46,24 +41,19 @@ import OptionAddModalVue from '@/Components/OptionAddModal.vue';
         }, 3000);
     }
 
-
-    function setcurrentSelectedAnswer(value ){
-        optionOpen.value = true ;
-
-        currentSelectedAnswer.value = value ;
-        
-        
+    function setcurrentSelectedAnswer(value){
+        optionOpen.value = true;
+        currentSelectedAnswer.value = value;
     }
 
+    function handleOptionCreated(newOption){
+        options.value.push(newOption);
+    }
 
-function handleOptionCreated(newOption){
-    
-    options.value.push(newOption);
-}
+    function _option_modal_close(){
+        optionOpen.value = false ;
+    }
 
-function _option_modal_close(){
-    optionOpen.value = false ;
-}
     function _modal_open(value, data){
         modal_open.value = true;
         state.value = value;
@@ -238,13 +228,12 @@ function _option_modal_close(){
                                             <path fill-rule="evenodd" d="M16.5 4.478v.227a48.816 48.816 0 0 1 3.878.512.75.75 0 1 1-.256 1.478l-.209-.035-1.005 13.07a3 3 0 0 1-2.991 2.77H8.084a3 3 0 0 1-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 0 1-.256-1.478A48.567 48.567 0 0 1 7.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 0 1 3.369 0c1.603.051 2.815 1.387 2.815 2.951Zm-6.136-1.452a51.196 51.196 0 0 1 3.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 0 0-6 0v-.113c0-.794.609-1.428 1.364-1.452Zm-.355 5.945a.75.75 0 1 0-1.5.058l.347 9a.75.75 0 1 0 1.499-.058l-.346-9Zm5.48.058a.75.75 0 1 0-1.498-.058l-.347 9a.75.75 0 0 0 1.5.058l.345-9Z" clip-rule="evenodd" />
                                         </svg>
                                     </button>
-                                    
-        <!-- add_option -->
-                                     <button @click="setcurrentSelectedAnswer(answer) " class="text-blue-500 hover:text-blue-800 rounded-lg focus:outline-none dark:text-blue-500 dark:hover:text-blue-200">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-</svg>
 
+                                    <!-- add_option -->
+                                    <button @click="setcurrentSelectedAnswer(answer) " class="text-blue-500 hover:text-blue-800 rounded-lg focus:outline-none dark:text-blue-500 dark:hover:text-blue-200">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                        </svg>
                                     </button>
                                 </td>
                             </tr>
@@ -263,17 +252,8 @@ function _option_modal_close(){
                 :child_categories="child_categories"
                 :sub_categories="sub_categories"
             />
-            
             <ConfirmModal v-if="confirm_modal_open" @modal_close="confirm_modal_close" @delete="answer_del(answer.id)" />
-
-            <OptionAddModalVue 
-             v-if="optionOpen"
-                @_option_modal_close="_option_modal_close" :options="options" 
-            
-            :answer ="currentSelectedAnswer"
-        
-             />?
-             
+            <OptionAddModalVue v-if="optionOpen" @_option_modal_close="_option_modal_close" :options="options" :answer ="currentSelectedAnswer"/>
         </ModalTransition>
     </AuthenticatedLayout>
 </template>
