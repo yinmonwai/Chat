@@ -37,7 +37,7 @@ function submit(url){
     form.post(route('send_msg'), {
         preserveScroll: true,
         onSuccess: (res) => {
-            form.reset('message', 'url');
+            form.reset('message', 'url', 'option');
             handleMessage(res.props.answer, res.props.message, res.props.topic_id);
         },
     })
