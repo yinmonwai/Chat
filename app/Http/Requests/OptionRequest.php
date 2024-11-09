@@ -24,8 +24,9 @@ class OptionRequest extends FormRequest
         return [
 
             'name' => 'required|string',
-            'option_answer' => 'required|string',
-            'answer_id' => 'required'
+            
+            'answer_id' => 'required' ,
+            'linkedAnswer_id' => 'required' ,
 
         ];
     }

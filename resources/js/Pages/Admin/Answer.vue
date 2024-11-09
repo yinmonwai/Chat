@@ -11,7 +11,8 @@
     import OptionAddModalVue from '@/Components/OptionAddModal.vue';
 
     const props = defineProps({
-        answers: Object,
+        answers : Object,
+        notPaginateAnswers: Array,
         search_item: String,
         parent_categories: Object,
         child_categories: Object,
@@ -68,6 +69,8 @@
         confirm_modal_open.value = true;
         answer.value = data;
     }
+
+    
 
     function answer_del(id){
         if (id == 'all') {
@@ -251,9 +254,21 @@
                 :parent_categories="parent_categories"
                 :child_categories="child_categories"
                 :sub_categories="sub_categories"
+                
             />
             <ConfirmModal v-if="confirm_modal_open" @modal_close="confirm_modal_close" @delete="answer_del(answer.id)" />
-            <OptionAddModalVue v-if="optionOpen" @_option_modal_close="_option_modal_close" :options="options" :answer ="currentSelectedAnswer"/>
+            <OptionAddModalVue 
+            :answers='answers'
+            v-if="optionOpen" 
+            :notPaginateAnswers='props.notPaginateAnswers'
+
+            @_option_modal_close="_option_modal_close" :options="options" :answer ="currentSelectedAnswer"/>
+
+                <!-- <OptionAddModalVue 
+            v-if="true" 
+            @_option_modal_close="_option_modal_close" :options="[]" :answer ="[]"
+            /> -->
+
         </ModalTransition>
     </AuthenticatedLayout>
 </template>

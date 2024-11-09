@@ -8,6 +8,8 @@
 
     // Define props with options and answerId
     const props = defineProps({
+        notPaginateAnswers: Array,
+
         options: {
             type: Array,
             required: true,
@@ -18,6 +20,9 @@
         },
     });
 
+// const getAnswers(){
+
+// }
     const page = usePage();
     const modal_open = ref(false);
     const option = ref(null);
@@ -119,6 +124,9 @@
             check_delOpt.value = false;
         }
     }
+
+
+    // console.log(answers)
 </script>
 
 <template>
@@ -269,14 +277,33 @@
             </div>
         </div>
         <ModalTransition>
-            <OptionCreateModal
+            <OptionCreateModal 
                 v-if="modal_open"
                 @modal_close="modal_close"
                 :state="state"
+        
+            
+                      :notPaginateAnswers='props.notPaginateAnswers'
+
+
                 :answerId="props.answer.id"
                 :option="option"
                 class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
             />
+
+              <!-- <OptionCreateModal 
+                v-if="true"
+                @modal_close="modal_close"
+                :state="state"
+
+        
+
+                :answerId="[]"
+                :option="[]"
+                class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+            /> -->
+
+
             <ConfirmModal
                 v-if="confirm_modal_open"
                 @modal_close="confirm_modal_close"

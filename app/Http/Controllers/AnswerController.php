@@ -35,8 +35,27 @@ class AnswerController extends Controller
                 $query->where('name', 'LIKE', '%' . $request->search_item . '%');
             })->paginate(5)
             : Answer::with(['parent_category', 'child_category', 'sub_category'])->paginate(5);
-
+          $notPaginateAnswers = 
+          Answer::with([
+            'parent_category' => function ($query) {
+                $query->select('id', 'name');
+            },
+            'child_category' => function ($query) {
+                $query->select('id', 'name');
+            },
+            'sub_category' => function ($query) {
+                $query->select('id', 'name');
+            },
+            'options' => function ($query) {
+                $query->select('linkedAnswer_id', 'answer_id');  // Only select the required fields
+            }
+        ])
+        ->select('id', 'keyword', 'parent_category_id', 'child_category_id', 'sub_category_id')
+        ->get() ;
+        
+            
         return Inertia::render('Admin/Answer', [
+            'notPaginateAnswers'=> $notPaginateAnswers,
             'answers' => $answers,
             'parent_categories' => $parent_categories,
             'child_categories' => $child_categories,

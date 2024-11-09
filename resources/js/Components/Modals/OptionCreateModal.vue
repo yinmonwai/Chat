@@ -1,23 +1,36 @@
 <script setup>
     import { useForm } from "@inertiajs/vue3";
-    import { defineProps, ref, onMounted, onBeforeUnmount } from "vue";
+    import { defineProps, ref, onMounted, onBeforeUnmount, reactive, computed } from "vue";
     import InputError from "@/Components/InputError.vue";
     import ValidateTransition from "@/Transitions/ValidateTransition.vue";
     import InputLabel from "@/Components/InputLabel.vue";
     import TextInput from "@/Components/TextInput.vue";
+import SelectInput from '@/Components/SelectInput.vue'
 
     const props = defineProps({
+        notPaginateAnswers: Array,
         option: { type: Object, required: true },
         answerId: { type: Number, required: true },
         state: String,
     });
+const selectedAnswerID = ref(null);
+
 
     const emit = defineEmits(["modal_close"]);
     const form = useForm({
         name: props.option ? props.option.name || "" : "",
-        option_answer: props.option ? props.option.option_answer || "" : "",
-        answer_id: props.answerId,
+      
+        answer_id: props.answerId, 
+        linkedAnswer_id : selectedAnswerID.value
     });
+
+
+
+
+    const searchKeyword = ref('');
+
+    const notPaginateAnswers = ref(props.notPaginateAnswers);
+
 
     function addDarkModeStyles() {
         const style = document.createElement("style");
@@ -40,26 +53,26 @@
 
         darkMode === "true" && addDarkModeStyles();
 
-        tinymce.init({
-            selector: "#tinymce",
-            skin: false,
-            content_css: false,
-            branding: false,
-            content_style: darkMode === "true" ? darkModeStyle : "",
-            plugins: "lists", // Include image plugin
-            toolbar: "undo redo | formatselect | bold italic | bullist numlist | image",
-            setup: (editor) => {
-            editor.on("change", () => {
-                form.option_answer = editor.getContent();
-            });
+        // tinymce.init({
+        //     selector: "#tinymce",
+        //     skin: false,
+        //     content_css: false,
+        //     branding: false,
+        //     content_style: darkMode === "true" ? darkModeStyle : "",
+        //     plugins: "lists", // Include image plugin
+        //     toolbar: "undo redo | formatselect | bold italic | bullist numlist | image",
+        //     setup: (editor) => {
+        //     editor.on("change", () => {
+        //         form.option_answer = editor.getContent();
+        //     });
 
-            editor.ui.registry.addButton("image", {
-                icon: "image",
-                tooltip: "Insert image",
-                onAction: () => openImageUploader(editor),
-            });
-            },
-        });
+        //     editor.ui.registry.addButton("image", {
+        //         icon: "image",
+        //         tooltip: "Insert image",
+        //         onAction: () => openImageUploader(editor),
+        //     });
+        //     },
+        // });
     };
 
     function openImageUploader(editor) {
@@ -95,15 +108,55 @@
         editor && editor.remove();
     });
 
+function  findMySelf(){
+   let me = props.notPaginateAnswers.filter((v) => {
+        return v.id == props.answerId;
+    });
+
+     return me[0]['options'] ;
+}
+;
+
+    console.log(findMySelf());
+
+const searchKeywordFun = computed(() => {
+    let getOptionsModels = findMySelf();
+        let pluck  =getOptionsModels.map(el => el.linkedAnswer_id);
+        console.log(pluck);
+     
+     
+    return props.notPaginateAnswers.filter((v) => 
+        (v.keyword.toLowerCase().includes(searchKeyword.value.toLowerCase()) 
+        || v.parent_category?.name.toLowerCase().includes(searchKeyword.value.toLowerCase())  
+        || v.child_category?.name.toLowerCase().includes(searchKeyword.value.toLowerCase())  
+        || v.sub_category?.name.toLowerCase().includes(searchKeyword.value.toLowerCase())  
+
+        ) 
+        &&
+        v.id != props.answerId 
+
+        && 
+       !pluck.includes(v.id)
+    );
+});
+
+
+
     function submitNewOption() {
+        form.linkedAnswer_id = selectedAnswerID.value;
+        emit("modal_close");
         props.state === "create"
-        ? form.post(route("option.store"), {
+        ? 
+
+        form.post(route("option.store"), {
+            
             onSuccess: () => emit("modal_close"),
         })
         : form.patch(route("option.update", props.option.id), {
             onSuccess: () => emit("modal_close"),
         });
     }
+    
 </script>
 
 <template>
@@ -149,20 +202,83 @@
 
                     <div class="mb-4">
                         <div class="flex items-center gap-1">
-                            <InputLabel for="name" value="Option Answer" />
-                            <ValidateTransition>
-                                <InputError :message="form.errors.option_answer" />
-                            </ValidateTransition>
+                            <InputLabel 
+                            
+                             for="name" value="Search Answer Keyword" />
+                         
                         </div>
-                        <textarea
-                            v-model="form.option_answer"
-                            id="tinymce"
-                            cols="30"
-                            rows="10"
-                            class="mt-1 block w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm"
-                        >
-                        </textarea>
+                     <TextInput 
+   type="text"
+   id="searchKeyword"
+   v-model="searchKeyword"
+   class="mt-1  block  w-48"
+   placeholder="Type keyword"
+   @input="searchKeywordFun()"
+   required
+/>
+
+<!-- <select 
+   class="mt-1  block  w-48 rounded  border-collapse"
+v-model="selectedAnswerID"
+>
+<option v-for="item in searchKeywordFun" :key="item.id"
+:value="item.id"
+
+>
+   
+</option>
+
+ 
+
+
+</select> -->
+
+<div class="max-w-full mt-8 max-h-72 overflow-x-auto">
+    <table class="min-w-full table-auto bg-white border border-gray-300 rounded-lg">
+        <thead class="bg-gray-100 sticky top-0  ">
+            <tr>
+                <th class="px-4 py-2 text-left font-semibold text-gray-700"></th>
+
+                <th class="px-4 py-2 text-left font-semibold text-gray-700">Index</th>
+                <th class="px-4 py-2 text-left font-semibold text-gray-700">Keyword</th>
+                <th class="px-4 py-2 text-left font-semibold text-gray-700">First Keyword</th>
+                <th class="px-4 py-2 text-left font-semibold text-gray-700">Second Keyword</th>
+                <th class="px-4 py-2 text-left font-semibold text-gray-700">Third Keyword</th>
+            </tr>
+        </thead>
+        
+        <tbody class="divide-y  divide-gray-200 overflow-y-auto max-h-64 ">
+            <tr v-for="(item, index) in searchKeywordFun" :key="item.id" class=" bg-white cursor-pointer  hover:bg-gray-50"
+            @click="selectedAnswerID = item.id" 
+            
+            >
+                <td class="px-4 py-2 text-gray-700">
+
+        <label class="inline-flex items-center ">
+  <input type="radio"   :checked='selectedAnswerID == item.id ' @input="selectedAnswerID = item.id" >
+
+</label>
+
+                </td>
+
+                <td class="px-4 py-2 text-gray-700">{{ index +1}}</td>
+                <td class="px-4 py-2 text-gray-700">{{ item.keyword }}</td>
+                <td class="px-4 py-2 text-gray-700">{{ item.parent_category?.name ?? '-' }}</td>
+                <td class="px-4 py-2 text-gray-700">{{ item.child_category?.name ?? '-' }}</td>
+                <td class="px-4 py-2 text-gray-700">{{ item.sub_category?.name ?? '-' }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+
                     </div>
+      
+                    
 
                     <div class="flex justify-start gap-2">
                         <button

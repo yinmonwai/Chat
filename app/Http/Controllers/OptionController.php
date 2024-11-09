@@ -11,9 +11,11 @@ class OptionController extends Controller
 
 
     public function store(OptionRequest $request)
-    {
+    {   
+        // dd($request);
 
-        Option::create($request->validated());
+        
+        Option::create($request->all());
 
 
         return to_route('answer.index')->with('message', 'Option Created Successfully!');
@@ -22,8 +24,12 @@ class OptionController extends Controller
     public function update(Option $option, Request $request)
     {
 
+        // dd($request);
+
+
+
         $option->name = $request->name;
-        $option->option_answer = $request->option_answer;
+        $option->linkedAnswer_id = $request->linkedAnswer_id;
         $option->update();
         return to_route('answer.index')->with('message', 'Option Updated Successfully!');
     }

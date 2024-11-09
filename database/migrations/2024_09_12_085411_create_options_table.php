@@ -15,8 +15,9 @@ return new class extends Migration
         Schema::create('options', function (Blueprint $table) {
             $table->id();
             $table->longText('name');
-            $table->longText('option_answer');
+            
             $table->foreignIdFor(Answer::class)->constrained()->cascadeOnDelete();
+            $table->foreignId('linkedAnswer_id')->constrained('answers')->onDelete('cascade');
             $table->timestamps();
         });
     }

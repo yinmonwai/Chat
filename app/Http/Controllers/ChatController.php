@@ -43,13 +43,19 @@ class ChatController extends Controller
 
     public function chat(Request $request)
     {
+        
+        
         $userInput = $request->message;
         $answer = null;
 
         if ($request->option) {
-            $answer = Option::find($request->option);
+            
+            $answer = Answer::with(['parent_category', 'child_category', 'sub_category', 'options'])->find(Option::find($request->option)->linkedAnswer_id);
+            
         } else {
             //123
+            
+            
             $ooo_answer = Answer::with(['parent_category', 'child_category', 'sub_category', 'options'])
                 ->where(function ($query) use ($userInput) {
                     $query->whereHas('parent_category', function ($query) use ($userInput) {
@@ -63,6 +69,7 @@ class ChatController extends Controller
                         });
                 })->first();
             $answer = $ooo_answer;
+            
 
             //12
             if ($answer == null) {
@@ -135,6 +142,7 @@ class ChatController extends Controller
 
             //3
             if ($answer == null) {
+                
                 $nno_answer = Answer::with(['parent_category', 'child_category', 'sub_category', 'options'])
                     ->where(function ($query) use ($userInput) {
                         $query->whereDoesntHave('parent_category')
@@ -143,11 +151,13 @@ class ChatController extends Controller
                                 $query->whereRaw('REPLACE(?, " ", "") LIKE CONCAT("%", REPLACE(name, " ", ""), "%")', [$userInput]);
                             });
                     })->first();
+                    
                 $answer = $nno_answer;
             }
         }
 
         if ($request->url == 'dashboard') {
+            
             $user_id = auth()->user()->id;
             $chat_messages = $request->chatMessages;
 
@@ -187,9 +197,10 @@ class ChatController extends Controller
             <span class='text-white'>(သို့)</span>
             <a class='hover:underline' style='color: rgb(165 243 252);' href='viber://chat?number=+959764000841'>Viber</a>
             <span class='text-white'>သို့ ဆက်သွယ်ပြီး အသေးစိတ် မေးမြန်းစုံစမ်းနိုင်ပါတယ်။</span>";
-
-            $true_answer = $request->option ? ['name' => $answer->option_answer] : ($answer ?: ['name' => $defaultMessage]);
-
+            
+            // $true_answer = $request->option ? ['name' => $answer->option_answer] : ($answer ?: ['name' => $defaultMessage]);
+            $true_answer = ($answer ?: ['name' => $defaultMessage]);
+            // dd($true_answer);
             return to_route('guest')->with([
                 'message' => $request->message,
                 'answer' => $true_answer,
