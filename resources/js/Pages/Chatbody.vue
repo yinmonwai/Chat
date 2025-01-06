@@ -46,6 +46,7 @@ function handleTypewriterunDone() {
 
 function stop(){
     stop_typewriter.value = true;
+    disableInput.value = false ;
 }
 </script>
 
@@ -132,6 +133,7 @@ function stop(){
             </p>
         </div>
         <div class="flex flex-row w-full gap-2 px-1 md:px-0">
+
             <input type="text" v-model="form.message" placeholder="Type your message here..." class="w-full bg-gray-100 dark:bg-gray-700 text-black dark:text-white rounded-full px-4 py-2 focus:outline-none focus:ring-blue-600 dark:focus:ring-blue-500" :disabled="disableInput" />
             <template class="flex flex-row">
                 <button v-if="!buttonDisabled" type="submit" :disabled="buttonDisabled" class="bg-green-500 text-white px-3 py-3 rounded-full hover:bg-green-600 focus:outline-none focus-visible:ring focus-visible:ring-green-500 dark:bg-green-600 dark:hover:bg-green-700 dark:focus-visible:ring dark:focus-visible:ring-green-700">
