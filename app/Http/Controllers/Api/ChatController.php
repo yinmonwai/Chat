@@ -129,7 +129,7 @@ class ChatController extends Controller
         // $true_answer = $request->option ? ['name' => $answer->option_answer] : ($answer ?: ['name' => $defaultMessage]);
 
 
-        $true_answer = ( new  AnswerResource($answer)  ?: ['name' => $defaultMessage]);
+        $true_answer = $answer  ?  new  AnswerResource($answer)  : ['name' => $defaultMessage];
         // $true_answer = ( $answer  ?: ['name' => $defaultMessage]);
 
         return response()->json([
