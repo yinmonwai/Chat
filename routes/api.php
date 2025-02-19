@@ -17,3 +17,4 @@ Route::post('/login' , [ApiController::class , 'login']);
 Route::post('/register' , [ApiController::class, 'register']);
 
 Route::post('/chat' , [ChatController::class,'chat']);
+Route::post('/option' , [ChatController::class,'option']);

@@ -25,13 +25,15 @@ class ChatController extends Controller
     public function index(Request $request)
     {
         $history_topic = HistoryTopic::where('id', $request->topic_id)->where('user_id', auth()->user()->id)->first();
-        $history_topic ? $history_chat = HistoryChat::where('history_topic_id', $history_topic->id)->get() : $history_chat = null;
+        $history_topic ?  $history_chat = HistoryChat::where('history_topic_id', $history_topic->id)->get() : $history_chat = null;
         $dash_cards = DashCard::get();
         $message = session('message');
         $answer = session('answer');
         $topic_id = session('topic_id');
         session()->forget(['message', 'answer', 'topic_id']);
-       
+
+
+
         return Inertia::render('Dashboard', [
             'history_date' => HistoryDate::with(['topics' => fn($query) => $query->orderByDesc('id')])->orderByDesc('date')->get(),
             'topic_id' => $topic_id,
@@ -193,6 +195,7 @@ class ChatController extends Controller
                 'topic_id' => $history_topic->id,
             ]);
         } else {
+
             $defaultMessage = "<span class='text-white'>လူကြီးမင်း သိလိုသော အကြောင်းအရာများအား စိုက်ပျိုးရေးဦးစီးဌာန၏ အောက်ဖော်ပြပါ</span>
             <a class='hover:underline' style='color: rgb(165 243 252);' href='tel:+9512399555'>01-2399555</a>
             <span class='text-white'>(သို့)</span>

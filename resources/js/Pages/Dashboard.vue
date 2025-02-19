@@ -6,10 +6,12 @@ import TypeWriter from "@/Components/TypeWriter.vue";
 import { nextTick, ref, watch } from "vue";
 import ApplicationLogo from "@/Components/ApplicationLogo.vue";
 import ThemeSwitcher from "@/Components/ThemeSwitcher.vue";
+import { onMounted } from 'vue';
+
 
 const trigger_effect = ref(true);
 
-defineProps({
+const props = defineProps({
   dash_cards: {
     type: Object,
   },
@@ -22,6 +24,12 @@ defineProps({
   canRegister: {
     type: Boolean,
   },
+   history_chat: {
+    type: Array,
+    default: null, // Allows null as a valid value
+  },
+
+
 });
 
 const form = useForm({
@@ -67,15 +75,35 @@ function switch_chat(id) {
         res.props.history_chat.forEach((val) => {
           form.chatMessages.push({
             userMessage: val.question,
-            serverMessage: val.answer.name,
+            serverMessage: val.answer,
             topicID: val.history_topic_id,
             messageOptions: val.answer.options,
           });
         });
+        console.log(form.chatMessages);
       },
     }
   );
 }
+
+onMounted(() => {
+    if(props.history_chat){
+ form.chatMessages = [];
+        props.history_chat.forEach((val) => {
+          form.chatMessages.push({
+            userMessage: val.question,
+            serverMessage: val.answer,
+            topicID: val.history_topic_id,
+            messageOptions: val.answer.options,
+          });
+        });
+    }
+
+});
+
+
+
+
 </script>
 
 <template>
