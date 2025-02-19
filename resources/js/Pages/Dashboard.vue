@@ -46,7 +46,7 @@ function submit(url) {
 function handleMessage(reply, chat, topic_id) {
   form.chatMessages.push({
     userMessage: chat,
-    serverMessage: reply.name,
+    serverMessage: reply.name ?? reply,
     topicID: topic_id,
     messageOptions: reply.options,
   });
@@ -101,14 +101,14 @@ function switch_chat(id) {
     </AuthenticatedLayout>
   </template>
   <template v-else>
-    <div class="h-screen bg-gray-100 dark:bg-gray-900 flex flex-col">
+    <div class="flex flex-col h-screen bg-gray-100 dark:bg-gray-900">
       <header class="bg-white dark:bg-gray-800">
         <div
-          class="max-w-full flex justify-between items-center py-2 shadow-md shadow-green-300 dark:shadow-green-500"
+          class="flex items-center justify-between max-w-full py-2 shadow-md shadow-green-300 dark:shadow-green-500"
         >
           <Link href="/">
             <ApplicationLogo
-              class="w-36 h-14 ml-5 dark:fill-green-600 fill-green-500 text-gray-500 hover:text-green-600 animate-disco-light"
+              class="ml-5 text-gray-500 w-36 h-14 dark:fill-green-600 fill-green-500 hover:text-green-600 animate-disco-light"
             />
           </Link>
           <div class="flex flex-row items-center justify-center gap-3 mr-10">
@@ -126,7 +126,7 @@ function switch_chat(id) {
               <template v-else>
                 <Link
                   :href="route('login')"
-                  class="rounded-md px-4 py-2 text-white font-arial dark:text-white bg-green-500 dark:bg-green-600 border border-transparent hover:border-green-300 dark:hover:border-green-700 transition duration-200 hover:text-white dark:hover:text-white focus:outline-none flex items-center justify-center"
+                  class="flex items-center justify-center px-4 py-2 text-white transition duration-200 bg-green-500 border border-transparent rounded-md font-arial dark:text-white dark:bg-green-600 hover:border-green-300 dark:hover:border-green-700 hover:text-white dark:hover:text-white focus:outline-none"
                 >
                   <!-- Text for larger screens -->
                   <span class="hidden sm:block">Login</span>
@@ -153,7 +153,7 @@ function switch_chat(id) {
                 <Link
                   v-if="canRegister"
                   :href="route('register')"
-                  class="rounded-md px-4 py-2 text-white font-arial dark:text-white bg-green-500 dark:bg-green-600 border border-transparent hover:border-green-300 dark:hover:border-green-700 transition duration-200 hover:text-white dark:hover:text-white focus:outline-none"
+                  class="px-4 py-2 text-white transition duration-200 bg-green-500 border border-transparent rounded-md font-arial dark:text-white dark:bg-green-600 hover:border-green-300 dark:hover:border-green-700 hover:text-white dark:hover:text-white focus:outline-none"
                 >
                   <!-- Text for larger screens -->
                   <span class="hidden sm:block">Register</span>
