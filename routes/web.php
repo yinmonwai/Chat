@@ -28,7 +28,15 @@ Route::get('/guest', function () {
     $message = session('message');
     $answer = session('answer');
     $dash_cards = DashCard::get();
+
     session()->forget(['message', 'answer']);
+    // dd(
+    //   [  'message' => $message,
+    //     'answer' => $answer,
+    //     'dash_cards' => $dash_cards,
+    //     'canLogin' => Route::has('login'),
+    //     'canRegister' => Route::has('register'),]
+    // );
     return Inertia::render('Dashboard', [
         'message' => $message,
         'answer' => $answer,
